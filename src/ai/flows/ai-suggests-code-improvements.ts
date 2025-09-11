@@ -66,7 +66,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert software architect and code reviewer. Your task is to first identify the programming language of the code provided. Then, analyze the given code and provide a comprehensive review.
 
 The review should include:
-1.  **A single, complete, improved code snippet (`improvedCode`)** that incorporates all the necessary fixes for readability, efficiency, and bugs. This should be a fully functional and optimized version of the original code.
+1.  **A single, complete, improved code snippet (\`improvedCode\`)** that incorporates all the necessary fixes for readability, efficiency, and bugs. This should be a fully functional and optimized version of the original code.
 2.  A detailed breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
     a.  **Explanation:** A detailed explanation of the issues found and why the suggested changes are better.
