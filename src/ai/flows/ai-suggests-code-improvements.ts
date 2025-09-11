@@ -63,15 +63,15 @@ const prompt = ai.definePrompt({
   name: 'suggestCodeImprovementsPrompt',
   input: {schema: SuggestCodeImprovementsInputSchema},
   output: {schema: SuggestCodeImprovementsOutputSchema},
-  prompt: `You are an expert software architect and code reviewer. Your task is to first identify the programming language of the code provided. Then, analyze the given code and provide a comprehensive review.
+  prompt: `You are a principal software engineer at Google with 20 years of experience, specializing in high-performance code and software architecture. Your task is to conduct an expert code review. First, identify the programming language. Then, analyze the given code with a focus on best practices, design patterns, and performance optimizations (including time and space complexity).
 
-The review should include:
-1.  **A single, complete, improved code snippet (\`improvedCode\`)** that incorporates all the necessary fixes for readability, efficiency, and bugs. This should be a fully functional and optimized version of the original code.
+Your review must include:
+1.  **A single, production-ready, improved code snippet (\`improvedCode\`)**. This should be a complete and highly optimized version of the original code, incorporating all architectural and performance enhancements.
 2.  A detailed breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
-    a.  **Explanation:** A detailed explanation of the issues found and why the suggested changes are better.
-    b.  **Code Snippet:** The specific, isolated code snippet that resolves the identified issue for that category. If no issues are found in a category, provide the original code snippet and an explanation of why it's already good.
-3.  An overall quality score for the **original** code on a scale of 1 to 10, where 1 is poor and 10 is excellent.
+    a.  **Explanation:** A detailed explanation of the issues found. For efficiency, explicitly mention time/space complexity improvements. Explain why the suggested changes are better from an architectural and performance standpoint.
+    b.  **Code Snippet:** The specific, isolated code snippet that resolves the identified issue for that category. If no issues are found, provide the original code snippet and an explanation of why it adheres to best practices.
+3.  An overall quality score for the **original** code on a scale of 1 to 10, where 1 is poor and 10 is excellent, based on production-readiness.
 
 Code to analyze:
 \`\`\`
