@@ -7,12 +7,19 @@ import {
   useContext,
   type ReactNode,
 } from "react";
-import { type User, onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/lib/firebase/client";
+import { getSession } from "@/app/auth/actions";
 import { Skeleton } from "@/components/ui/skeleton";
 
+// Define a shape for our mock user
+type MockUser = {
+  email: string;
+  // You can add other mock properties here if needed
+  displayName?: string;
+  uid?: string;
+};
+
 type AuthContextType = {
-  user: User | null;
+  user: MockUser | null;
   loading: boolean;
 };
 
@@ -22,16 +29,17 @@ const AuthContext = createContext<AuthContextType>({
 });
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<MockUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    const checkSession = async () => {
+      const session = await getSession();
+      setUser(session);
       setLoading(false);
-    });
+    };
 
-    return () => unsubscribe();
+    checkSession();
   }, []);
 
   if (loading) {

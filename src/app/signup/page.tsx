@@ -5,44 +5,37 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState, useTransition } from 'react';
-import { setSessionCookie } from '@/app/auth/actions';
+import { signup } from '@/app/auth/actions';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase/client';
 
 
 export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const router = useRouter();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
 
     startTransition(async () => {
-      try {
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-        const idToken = await userCredential.user.getIdToken();
-        await setSessionCookie(idToken);
+      const result = await signup(email);
 
+      if (result.success) {
         toast({
           title: 'Account Created',
           description: 'You have successfully signed up!',
         });
         router.push('/');
-
-      } catch (error: any) {
-        setError(error.message);
+        router.refresh();
+      } else {
         toast({
           variant: 'destructive',
           title: 'Signup Failed',
-          description: error.message,
+          description: 'An unexpected error occurred.',
         });
       }
     });
@@ -53,7 +46,7 @@ export default function SignupPage() {
       <Card className="mx-auto max-w-sm">
         <CardHeader>
           <CardTitle className="text-xl">Sign Up</CardTitle>
-          <CardDescription>Enter your information to create an account</CardDescription>
+          <CardDescription>Enter any details to create a demo account</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-4">

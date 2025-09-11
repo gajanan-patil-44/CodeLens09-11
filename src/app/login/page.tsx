@@ -5,43 +5,36 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useState, useTransition } from 'react';
-import { setSessionCookie } from '@/app/auth/actions';
+import { login } from '@/app/auth/actions';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from '@/lib/firebase/client';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [email, setEmail] = useState('demo@example.com');
+  const [password, setPassword] = useState('demopass');
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
 
     startTransition(async () => {
-      try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        const idToken = await userCredential.user.getIdToken();
-        await setSessionCookie(idToken);
-        
+      const result = await login(email);
+
+      if (result.success) {
         toast({
           title: 'Login Successful',
           description: 'Welcome back!',
         });
         router.push('/');
-
-      } catch (error: any) {
-        setError(error.message);
+        router.refresh(); // Forces a refresh to update session state
+      } else {
         toast({
           variant: 'destructive',
           title: 'Login Failed',
-          description: error.message,
+          description: 'An unexpected error occurred.',
         });
       }
     });
@@ -52,7 +45,7 @@ export default function LoginPage() {
       <Card className="mx-auto max-w-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Login</CardTitle>
-          <CardDescription>Enter your email below to login to your account</CardDescription>
+          <CardDescription>Enter any email and password to continue</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="grid gap-4">
