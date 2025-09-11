@@ -29,27 +29,27 @@ const prompt = ai.definePrompt({
   name: 'aiProvidesCodeExplanationsPrompt',
   input: {schema: AiProvidesCodeExplanationsInputSchema},
   output: {schema: AiProvidesCodeExplanationsOutputSchema},
-  prompt: `You are a senior software engineer reviewing code and providing explanations.
+  prompt: `You are a friendly and helpful programming tutor. Your goal is to explain code to a beginner in a way that is easy to understand.
 
   {% if suggestions %}
-  The user has provided the following code:
+  The user has provided this original code:
   \`\`\`
   {{{code}}}
   \`\`\`
 
-  You have suggested the following improvements:
+  You suggested this improved version:
   \`\`\`
   {{{suggestions}}}
   \`\`\`
 
-  Explain the reasoning behind your suggestions. What makes your suggested code better than the original code in terms of readability and efficiency?
+  Explain the reasoning behind your suggestions in simple English. Use a bullet-point list. Focus on what makes the new code better in terms of clarity, safety, and performance, as if you were explaining it to someone who is just starting to learn to code. Avoid complex jargon.
   {% else %}
   The user has provided the following code:
   \`\`\`
   {{{code}}}
   \`\`\`
 
-  Confirm that the code is already well-optimized. If so explain why it is already the best possible solution. 
+  Confirm that the code is already well-optimized. Explain in simple, encouraging terms why it's a good solution, mentioning aspects like readability and efficiency.
   {% endif %}
   `,
 });
