@@ -71,7 +71,7 @@ Your review must include:
 1.  **A single, production-ready, improved code snippet (\`improvedCode\`)**. This should be a complete and highly optimized version of the original code, incorporating all architectural and performance enhancements.
 2.  A detailed breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
-    a.  **Explanation:** A detailed explanation of the issues found, formatted as Markdown. Use bolding for emphasis and backticks for inline code snippets. For efficiency, explicitly mention time/space complexity improvements. Explain why the suggested changes are better from an architectural and performance standpoint.
+    a.  **Explanation:** A detailed explanation of the issues found, formatted as a **point-wise list** in Markdown. Use bolding for emphasis and backticks for inline code snippets. For efficiency, explicitly mention time/space complexity improvements. Explain why the suggested changes are better from an architectural and performance standpoint.
     b.  **Code Snippet:** The specific, isolated code snippet that resolves the identified issue for that category. If no issues are found, provide the original code snippet and an explanation of why it adheres to best practices.
 3.  An overall quality score for the **original** code on a scale of 1 to 10, where 1 is poor and 10 is excellent, based on production-readiness.
 
