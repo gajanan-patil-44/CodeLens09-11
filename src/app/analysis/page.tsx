@@ -2,17 +2,10 @@
 
 import { useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
-import { Wand2, Languages } from 'lucide-react';
+import { Wand2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { reviewCodeAction } from '@/app/actions';
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
@@ -45,14 +38,13 @@ export default function AnalysisPage() {
   }
   return result;
 }`);
-  const [language, setLanguage] = useState<string>('javascript');
   const [result, setResult] = useState<SuggestCodeImprovementsOutput | null>(null);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
   const handleReview = () => {
     startTransition(async () => {
-      const { data, error } = await reviewCodeAction(code, language);
+      const { data, error } = await reviewCodeAction(code);
       if (error) {
         toast({
           variant: 'destructive',
@@ -72,21 +64,6 @@ export default function AnalysisPage() {
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Your Code</CardTitle>
             <div className="flex items-center gap-4">
-              <Select defaultValue={language} onValueChange={setLanguage}>
-                  <SelectTrigger className="w-[180px]">
-                    <div className="flex items-center gap-2">
-                      <Languages className="h-4 w-4" />
-                      <SelectValue placeholder="Select Language" />
-                    </div>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="javascript">JavaScript</SelectItem>
-                    <SelectItem value="typescript">TypeScript</SelectItem>
-                    <SelectItem value="python">Python</SelectItem>
-                    <SelectItem value="html">HTML</SelectItem>
-                    <SelectItem value="css">CSS</SelectItem>
-                  </SelectContent>
-              </Select>
               <Button
                 variant="default"
                 className="bg-accent text-accent-foreground hover:bg-accent/90"
@@ -110,7 +87,7 @@ export default function AnalysisPage() {
           <CardContent>
             <div className="h-[calc(100vh-250px)] min-h-[400px] rounded-md border">
               <CodeEditor
-                language={language}
+                language={result?.language || 'javascript'}
                 value={code}
                 onChange={(value) => setCode(value || '')}
               />
@@ -122,7 +99,7 @@ export default function AnalysisPage() {
           <SuggestionPanel
             result={result}
             isLoading={isPending}
-            language={language}
+            language={result?.language || 'javascript'}
           />
         </div>
     </div>
