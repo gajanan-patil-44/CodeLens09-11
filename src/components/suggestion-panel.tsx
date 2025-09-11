@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { Button } from '@/components/ui/button';
@@ -122,7 +123,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">{result.readability.explanation}</p>
+                    <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                      {result.readability.explanation}
+                    </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.readability.codeSnippet} readOnly language={language} />
                       <Button
@@ -149,7 +152,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">{result.efficiency.explanation}</p>
+                    <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                      {result.efficiency.explanation}
+                    </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} />
                         <Button
@@ -176,7 +181,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">{result.bugs.explanation}</p>
+                     <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                      {result.bugs.explanation}
+                    </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} />
                         <Button

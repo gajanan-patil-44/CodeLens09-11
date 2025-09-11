@@ -72,3 +72,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .markdown-content p {
+    @apply mb-4;
+  }
+  .markdown-content strong {
+    @apply font-semibold;
+  }
+  .markdown-content code {
+    @apply bg-muted text-muted-foreground rounded-sm px-1 py-0.5 font-code text-sm;
+  }
+}
