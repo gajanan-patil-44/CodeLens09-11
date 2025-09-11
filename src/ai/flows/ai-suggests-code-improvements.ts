@@ -12,15 +12,23 @@ import {z} from 'genkit';
 
 const SuggestCodeImprovementsInputSchema = z.object({
   code: z.string().describe('The code to be analyzed and improved.'),
+  language: z.string().describe('The programming language of the code.'),
 });
 export type SuggestCodeImprovementsInput = z.infer<
   typeof SuggestCodeImprovementsInputSchema
 >;
 
+const Suggestion = z.object({
+  title: z.string().describe('A short, descriptive title for the suggestion.'),
+  recommendation: z.string().describe('The detailed recommendation or explanation.'),
+  codeSnippet: z.string().optional().describe('An optional code snippet demonstrating the improvement. If no changes are needed for a category, you can omit this.'),
+});
+
 const SuggestCodeImprovementsOutputSchema = z.object({
-  improvedCode: z.string().describe('The improved code snippet.'),
-  explanation: z.string().describe('Explanation of the suggested improvements.'),
-  isBetter: z.boolean().describe('Is the suggested code actually better than input code?'),
+  readability: Suggestion.describe('Suggestions for improving code readability, such as naming conventions, formatting, and clarity. If code is perfect, just say so.'),
+  efficiency: Suggestion.describe('Suggestions for improving code performance and efficiency, like algorithmic optimizations. If code is perfect, just say so.'),
+  bugs: Suggestion.describe('Identification of potential bugs, logic errors, or edge cases that might have been missed. If code is perfect, just say so.'),
+  overall: z.string().describe('A summary of the findings. Start by saying if the code is good or needs improvement.')
 });
 export type SuggestCodeImprovementsOutput = z.infer<
   typeof SuggestCodeImprovementsOutputSchema
@@ -36,13 +44,19 @@ const prompt = ai.definePrompt({
   name: 'suggestCodeImprovementsPrompt',
   input: {schema: SuggestCodeImprovementsInputSchema},
   output: {schema: SuggestCodeImprovementsOutputSchema},
-  prompt: `You are an AI code reviewer. You analyze the given code for readability and efficiency.
+  prompt: `You are an expert software architect and code reviewer. Your task is to analyze the given code and provide a comprehensive review covering three key areas: Readability, Efficiency, and Potential Bugs.
 
-  You suggest improvements to the code, providing an improved code snippet and an explanation of the changes. If the code is better, you say your code is good and isBetter is false, if the code provided is bad, you suggest a better version of the code, and provide reasons and set isBetter to true.
+For each area, provide a title, a detailed recommendation, and an optional improved code snippet if applicable. If the code in a specific area is already excellent, state that and explain why.
 
-  Code to analyze:
-  \`\`\`{{{code}}}\`\`\`
-  `,
+Finally, provide an overall summary of your findings.
+
+The user has provided a snippet in {{{language}}}.
+
+Code to analyze:
+\`\`\`{{{language}}}
+{{{code}}}
+\`\`\`
+`,
 });
 
 const suggestCodeImprovementsFlow = ai.defineFlow(

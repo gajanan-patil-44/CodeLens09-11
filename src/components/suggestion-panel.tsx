@@ -1,14 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Copy,
-  Download,
-  ThumbsUp,
-} from 'lucide-react';
+import { CheckCircle2, Copy, Download, ThumbsUp, Lightbulb, Bug, BrainCircuit } from 'lucide-react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -17,13 +10,13 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Separator } from './ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ScrollArea } from './ui/scroll-area';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -36,25 +29,72 @@ interface SuggestionPanelProps {
   language: string;
 }
 
+const SuggestionCategory = ({
+  title,
+  icon,
+  recommendation,
+  codeSnippet,
+  language,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  recommendation: string;
+  codeSnippet?: string | null;
+  language: string;
+}) => (
+  <div className="space-y-4">
+    <div>
+      <h3 className="font-semibold flex items-center gap-2">
+        {icon}
+        {title}
+      </h3>
+      <p className="text-sm text-muted-foreground whitespace-pre-wrap mt-2">
+        {recommendation}
+      </p>
+    </div>
+    {codeSnippet && (
+      <div>
+        <h4 className="text-sm font-semibold mb-2">Suggested Code:</h4>
+        <div className="h-[200px] rounded-md border">
+          <CodeEditor value={codeSnippet} readOnly language={language} />
+        </div>
+      </div>
+    )}
+  </div>
+);
+
 const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   result,
   isLoading,
   language,
 }) => {
   const { toast } = useToast();
-  const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    if (!result?.improvedCode) return;
-    navigator.clipboard.writeText(result.improvedCode);
-    setCopied(true);
-    toast({ title: 'Success', description: 'Improved code copied to clipboard.' });
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({ title: 'Success', description: 'Code copied to clipboard.' });
   };
 
   const handleDownload = () => {
-    if (!result?.improvedCode) return;
-    const blob = new Blob([result.improvedCode], { type: 'text/plain' });
+    if (!result) return;
+    const allCode = [
+      result.readability.codeSnippet,
+      result.efficiency.codeSnippet,
+      result.bugs.codeSnippet,
+    ]
+      .filter(Boolean)
+      .join('\n\n---\n\n');
+
+    if (!allCode) {
+      toast({
+        variant: 'destructive',
+        title: 'Nothing to download',
+        description: 'There are no code snippets to download.',
+      });
+      return;
+    }
+
+    const blob = new Blob([allCode], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -68,7 +108,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="space-y-4">
+        <div className="space-y-4 p-4">
           <Skeleton className="h-8 w-1/2" />
           <Skeleton className="h-24 w-full" />
           <Skeleton className="h-[300px] w-full" />
@@ -81,83 +121,96 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
         <div className="flex h-full min-h-[400px] items-center justify-center text-center">
           <div>
             <CheckCircle2 className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-medium">Ready for review</h3>
+            <h3 className="mt-4 text-lg font-medium">Ready for analysis</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Your AI-powered code suggestions will appear here.
+              Your AI-powered code analysis will appear here.
             </p>
           </div>
         </div>
       );
     }
-
-    if (!result.isBetter) {
-      return (
-        <Alert className="bg-primary/10 border-primary/20">
-          <ThumbsUp className="h-4 w-4 text-primary" />
-          <AlertTitle className="font-bold text-primary">
-            Excellent Code!
-          </AlertTitle>
-          <AlertDescription>
-            {result.explanation ||
-              'Your code is already well-optimized. No improvements needed.'}
-          </AlertDescription>
-        </Alert>
-      );
-    }
+    
+    const hasSuggestions = result.readability.codeSnippet || result.efficiency.codeSnippet || result.bugs.codeSnippet;
 
     return (
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-semibold">Improved Code</h3>
-          <p className="text-sm text-muted-foreground">
-            Here is the optimized version of your code.
-          </p>
-          <div className="h-[300px] rounded-md border mt-2">
-            <CodeEditor
-              value={result.improvedCode}
-              readOnly
-              language={language}
-            />
+      <div className="flex flex-col h-full">
+        <div className="p-4 border-b">
+            <Alert>
+              <BrainCircuit className="h-4 w-4" />
+              <AlertTitle className='font-bold'>Overall Assessment</AlertTitle>
+              <AlertDescription>{result.overall}</AlertDescription>
+            </Alert>
+        </div>
+      
+        <Tabs defaultValue="readability" className="flex-grow flex flex-col">
+          <div className="px-4 pt-4">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="readability">Readability</TabsTrigger>
+              <TabsTrigger value="efficiency">Efficiency</TabsTrigger>
+              <TabsTrigger value="bugs">Bugs</TabsTrigger>
+            </TabsList>
           </div>
-        </div>
-        <Separator />
-        <div>
-          <h3 className="font-semibold">Explanation</h3>
-          <p className="text-sm text-muted-foreground whitespace-pre-wrap mt-2">
-            {result.explanation}
-          </p>
-        </div>
+          <ScrollArea className="flex-grow" style={{height: 'calc(100vh - 450px)'}}>
+            <TabsContent value="readability" className="p-4 m-0">
+              <SuggestionCategory
+                title="Readability Analysis"
+                icon={<Lightbulb className="text-blue-400" />}
+                recommendation={result.readability.recommendation}
+                codeSnippet={result.readability.codeSnippet}
+                language={language}
+              />
+            </TabsContent>
+            <TabsContent value="efficiency" className="p-4 m-0">
+              <SuggestionCategory
+                title="Efficiency Analysis"
+                icon={<ThumbsUp className="text-green-400" />}
+                recommendation={result.efficiency.recommendation}
+                codeSnippet={result.efficiency.codeSnippet}
+                language={language}
+              />
+            </TabsContent>
+            <TabsContent value="bugs" className="p-4 m-0">
+              <SuggestionCategory
+                title="Potential Bug Analysis"
+                icon={<Bug className="text-red-400" />}
+                recommendation={result.bugs.recommendation}
+                codeSnippet={result.bugs.codeSnippet}
+                language={language}
+              />
+            </TabsContent>
+          </ScrollArea>
+        </Tabs>
+
+        {hasSuggestions && (
+          <CardFooter className="gap-2 border-t pt-4">
+            <Button
+              variant="outline"
+              onClick={() => handleCopy([result.readability.codeSnippet, result.efficiency.codeSnippet, result.bugs.codeSnippet].filter(Boolean).join('\n\n'))}
+            >
+              <Copy />
+              Copy All Code
+            </Button>
+            <Button variant="outline" onClick={handleDownload}>
+              <Download />
+              Download All
+            </Button>
+          </CardFooter>
+        )}
       </div>
     );
   };
 
   return (
-    <Card className="h-full">
+    <Card className="h-full flex flex-col">
       <CardHeader>
-        <CardTitle>AI Suggestions</CardTitle>
+        <CardTitle>AI Analysis</CardTitle>
         <CardDescription>
-          Review the AI-generated feedback and improvements.
+          Comprehensive feedback on readability, efficiency, and potential bugs.
         </CardDescription>
       </CardHeader>
-      <CardContent className="h-[calc(100vh-320px)] min-h-[400px] overflow-y-auto">
+      <CardContent className="p-0 flex-grow">
         {renderContent()}
       </CardContent>
-      {result?.isBetter && (
-        <CardFooter className="gap-2">
-          <Button
-            variant="outline"
-            onClick={handleCopy}
-            disabled={copied}
-          >
-            {copied ? <CheckCircle2 /> : <Copy />}
-            {copied ? 'Copied!' : 'Copy'}
-          </Button>
-          <Button variant="outline" onClick={handleDownload}>
-            <Download />
-            Download
-          </Button>
-        </CardFooter>
-      )}
     </Card>
   );
 };
