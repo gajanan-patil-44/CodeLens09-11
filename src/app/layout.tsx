@@ -1,8 +1,21 @@
-
-'use client'; 
+'use client';
 
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarInset,
+  SidebarTrigger,
+} from '@/components/ui/sidebar';
+import { Logo } from '@/components/logo';
+import { Home, Code, Settings } from 'lucide-react';
+import Link from 'next/link';
 
 export default function RootLayout({
   children,
@@ -24,7 +37,43 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        {children}
+        <SidebarProvider>
+          <Sidebar>
+            <SidebarHeader>
+              <div className="flex items-center gap-2">
+                <Logo />
+                <span className="text-lg font-semibold">CodeLens</span>
+              </div>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <Link href="/" passHref>
+                    <SidebarMenuButton as="a">
+                      <Home />
+                      <span>Dashboard</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <Link href="/analysis" passHref>
+                    <SidebarMenuButton as="a">
+                      <Code />
+                      <span>Analysis</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarContent>
+          </Sidebar>
+          <SidebarInset>
+            <header className="flex h-12 items-center justify-between border-b px-4 md:px-6">
+              <SidebarTrigger />
+              <div></div>
+            </header>
+            {children}
+          </SidebarInset>
+        </SidebarProvider>
         <Toaster />
       </body>
     </html>
