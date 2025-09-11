@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Copy, Wand2, BookOpen, Zap, Bug } from 'lucide-react';
+import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles } from 'lucide-react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,7 @@ import {
   AccordionTrigger,
 } from './ui/accordion';
 import { Badge } from './ui/badge';
+import { Separator } from './ui/separator';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -76,11 +77,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
       );
     }
 
-    const hasSuggestions =
-      result.readability?.codeSnippet ||
-      result.efficiency?.codeSnippet ||
-      result.bugs?.codeSnippet;
-
     return (
       <ScrollArea className="h-full" style={{ height: 'calc(100vh - 150px)' }}>
         <div className="p-4 space-y-6">
@@ -91,91 +87,113 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
             </Badge>
           </div>
 
-          {hasSuggestions && (
-            <Accordion type="multiple" defaultValue={['readability', 'efficiency', 'bugs']} className="w-full">
-              {result.readability && (
-                <AccordionItem value="readability">
-                  <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <BookOpen className="h-5 w-5 text-blue-400" />
-                      <h4 className="font-semibold">Readability</h4>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{result.readability.explanation}</p>
-                      <div className="h-[250px] rounded-md border relative">
-                        <CodeEditor value={result.readability.codeSnippet} readOnly language={language} />
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="absolute top-2 right-2"
-                          onClick={() => handleCopy(result.readability.codeSnippet)}
-                        >
-                          <Copy className="mr-2 h-4 w-4" />
-                          Copy
-                        </Button>
-                      </div>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              )}
-              {result.efficiency && (
-                 <AccordionItem value="efficiency">
-                  <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <Zap className="h-5 w-5 text-yellow-400" />
-                      <h4 className="font-semibold">Efficiency</h4>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{result.efficiency.explanation}</p>
-                      <div className="h-[250px] rounded-md border relative">
-                        <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} />
-                         <Button
-                          variant="ghost"
-                          size="sm"
-                          className="absolute top-2 right-2"
-                          onClick={() => handleCopy(result.efficiency.codeSnippet)}
-                        >
-                          <Copy className="mr-2 h-4 w-4" />
-                          Copy
-                        </Button>
-                      </div>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              )}
-              {result.bugs && (
-                 <AccordionItem value="bugs">
-                  <AccordionTrigger>
-                    <div className="flex items-center gap-2">
-                      <Bug className="h-5 w-5 text-red-500" />
-                      <h4 className="font-semibold">Potential Bugs</h4>
-                    </div>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <div className="space-y-4">
-                      <p className="text-sm text-muted-foreground">{result.bugs.explanation}</p>
-                      <div className="h-[250px] rounded-md border relative">
-                        <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} />
-                         <Button
-                          variant="ghost"
-                          size="sm"
-                          className="absolute top-2 right-2"
-                          onClick={() => handleCopy(result.bugs.codeSnippet)}
-                        >
-                          <Copy className="mr-2 h-4 w-4" />
-                          Copy
-                        </Button>
-                      </div>
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              )}
-            </Accordion>
+          {result.improvedCode && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <h4 className="font-semibold text-lg">Improved Code</h4>
+              </div>
+              <div className="h-[300px] rounded-md border relative">
+                <CodeEditor value={result.improvedCode} readOnly language={language} />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="absolute top-2 right-2"
+                  onClick={() => handleCopy(result.improvedCode)}
+                >
+                  <Copy className="mr-2 h-4 w-4" />
+                  Copy
+                </Button>
+              </div>
+            </div>
           )}
+
+          <Separator />
+          
+          <h4 className="font-semibold text-lg">Detailed Analysis</h4>
+          <Accordion type="multiple" defaultValue={['readability', 'efficiency', 'bugs']} className="w-full">
+            {result.readability && (
+              <AccordionItem value="readability">
+                <AccordionTrigger>
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="h-5 w-5 text-blue-400" />
+                    <h4 className="font-semibold">Readability</h4>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-4">
+                    <p className="text-sm text-muted-foreground">{result.readability.explanation}</p>
+                    <div className="h-[250px] rounded-md border relative">
+                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} />
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="absolute top-2 right-2"
+                        onClick={() => handleCopy(result.readability.codeSnippet)}
+                      >
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copy
+                      </Button>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            )}
+            {result.efficiency && (
+                <AccordionItem value="efficiency">
+                <AccordionTrigger>
+                  <div className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-yellow-400" />
+                    <h4 className="font-semibold">Efficiency</h4>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-4">
+                    <p className="text-sm text-muted-foreground">{result.efficiency.explanation}</p>
+                    <div className="h-[250px] rounded-md border relative">
+                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} />
+                        <Button
+                        variant="ghost"
+                        size="sm"
+                        className="absolute top-2 right-2"
+                        onClick={() => handleCopy(result.efficiency.codeSnippet)}
+                      >
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copy
+                      </Button>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            )}
+            {result.bugs && (
+                <AccordionItem value="bugs">
+                <AccordionTrigger>
+                  <div className="flex items-center gap-2">
+                    <Bug className="h-5 w-5 text-red-500" />
+                    <h4 className="font-semibold">Potential Bugs</h4>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-4">
+                    <p className="text-sm text-muted-foreground">{result.bugs.explanation}</p>
+                    <div className="h-[250px] rounded-md border relative">
+                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} />
+                        <Button
+                        variant="ghost"
+                        size="sm"
+                        className="absolute top-2 right-2"
+                        onClick={() => handleCopy(result.bugs.codeSnippet)}
+                      >
+                        <Copy className="mr-2 h-4 w-4" />
+                        Copy
+                      </Button>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            )}
+          </Accordion>
         </div>
       </ScrollArea>
     );
