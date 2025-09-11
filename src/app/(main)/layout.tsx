@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'AI-powered code review and improvement suggestions.',
 };
 
-export default function RootLayout({
+export default function MainLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
