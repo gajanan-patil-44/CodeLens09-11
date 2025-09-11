@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -91,20 +92,20 @@ export default function RootLayout({
               <SidebarContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <Link href="/" passHref legacyBehavior>
-                      <SidebarMenuButton as="a">
+                    <SidebarMenuButton asChild>
+                      <Link href="/">
                         <Home />
                         <span>Dashboard</span>
-                      </SidebarMenuButton>
-                    </Link>
+                      </Link>
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
-                    <Link href="/analysis" passHref legacyBehavior>
-                      <SidebarMenuButton as="a">
+                    <SidebarMenuButton asChild>
+                      <Link href="/analysis">
                         <Wand2 />
                         <span>Code Analysis</span>
-                      </SidebarMenuButton>
-                    </Link>
+                      </Link>
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarContent>
