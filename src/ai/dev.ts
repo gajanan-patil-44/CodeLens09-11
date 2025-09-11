@@ -1,3 +1,7 @@
+'use server';
+/**
+ * @fileOverview A dev server for running Genkit flows.
+ */
 import { config } from 'dotenv';
 config();
 

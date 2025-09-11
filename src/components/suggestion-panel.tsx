@@ -1,10 +1,12 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles } from 'lucide-react';
+import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { useState } from 'react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
+import { explainCodeAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,6 +25,12 @@ import {
 } from './ui/accordion';
 import { Badge } from './ui/badge';
 import { Separator } from './ui/separator';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -38,13 +46,40 @@ interface SuggestionPanelProps {
 const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   result,
   isLoading,
+  originalCode,
 }) => {
   const { toast } = useToast();
+  const [isExplainDialogOpen, setIsExplainDialogOpen] = useState(false);
+  const [explanation, setExplanation] = useState('');
+  const [isExplanationLoading, setIsExplanationLoading] = useState(false);
   const language = result?.language || 'javascript';
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
     toast({ title: 'Success', description: 'Code copied to clipboard.' });
+  };
+  
+  const handleExplain = async () => {
+    setIsExplainDialogOpen(true);
+    setIsExplanationLoading(true);
+    setExplanation('');
+
+    const { data, error } = await explainCodeAction(
+      originalCode,
+      result?.improvedCode
+    );
+
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error,
+      });
+      setIsExplainDialogOpen(false);
+    } else if (data) {
+      setExplanation(data.explanation);
+    }
+    setIsExplanationLoading(false);
   };
 
   const getScoreColor = (score: number) => {
@@ -90,9 +125,15 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 
           {result.improvedCode && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-primary" />
-                <h4 className="font-semibold text-lg">Improved Code</h4>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-primary" />
+                  <h4 className="font-semibold text-lg">Improved Code</h4>
+                </div>
+                <Button variant="outline" size="sm" onClick={handleExplain}>
+                  <HelpCircle className="mr-2" />
+                  Explain
+                </Button>
               </div>
               <div className="h-[300px] rounded-md border relative">
                 <CodeEditor value={result.improvedCode} readOnly language={language} />
@@ -207,14 +248,36 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   };
 
   return (
-    <Card className="h-full flex flex-col">
-      <CardHeader>
-        <CardTitle>AI Analysis</CardTitle>
-      </CardHeader>
-      <CardContent className="p-0 flex-grow">
-        {renderContent()}
-      </CardContent>
-    </Card>
+    <>
+      <Card className="h-full flex flex-col">
+        <CardHeader>
+          <CardTitle>AI Analysis</CardTitle>
+        </CardHeader>
+        <CardContent className="p-0 flex-grow">
+          {renderContent()}
+        </CardContent>
+      </Card>
+      <Dialog open={isExplainDialogOpen} onOpenChange={setIsExplainDialogOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Why these improvements?</DialogTitle>
+          </DialogHeader>
+          {isExplanationLoading ? (
+            <div className="space-y-4 py-8">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+          ) : (
+            <ScrollArea className="max-h-[60vh] pr-4">
+              <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                {explanation}
+              </ReactMarkdown>
+            </ScrollArea>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
