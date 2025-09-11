@@ -185,15 +185,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.readability.codeSnippet} readOnly language={language} />
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="absolute top-2 right-2"
-                        onClick={() => handleCopy(result.readability.codeSnippet)}
-                      >
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copy
-                      </Button>
                     </div>
                   </div>
                 </AccordionContent>
@@ -214,15 +205,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} />
-                        <Button
-                        variant="ghost"
-                        size="sm"
-                        className="absolute top-2 right-2"
-                        onClick={() => handleCopy(result.efficiency.codeSnippet)}
-                      >
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copy
-                      </Button>
                     </div>
                   </div>
                 </AccordionContent>
@@ -243,15 +225,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
                       <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} />
-                        <Button
-                        variant="ghost"
-                        size="sm"
-                        className="absolute top-2 right-2"
-                        onClick={() => handleCopy(result.bugs.codeSnippet)}
-                      >
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copy
-                      </Button>
                     </div>
                   </div>
                 </AccordionContent>
