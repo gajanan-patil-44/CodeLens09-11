@@ -80,24 +80,23 @@ export default function AnalysisPage() {
         <div className="flex flex-col h-full bg-card">
           <header className="h-12 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
-            <div className="flex items-center gap-2">
-              <Button
-                onClick={handlePaste}
-                disabled={isLoading}
-                size="sm"
-                variant="outline"
-              >
-                <ClipboardPaste className="mr-2" />
-                Paste
-              </Button>
-              <Button onClick={handleReview} disabled={isLoading} size="sm">
-                <Wand2 className="mr-2" />
-                {isLoading ? 'Analyzing...' : 'Analyze Code'}
-              </Button>
-            </div>
+            <Button onClick={handleReview} disabled={isLoading} size="sm">
+              <Wand2 className="mr-2" />
+              {isLoading ? 'Analyzing...' : 'Analyze Code'}
+            </Button>
           </header>
-          <div className="flex-1">
+          <div className="flex-1 relative">
             <CodeEditor value={code} onChange={(value) => setCode(value || '')} />
+            <Button
+              onClick={handlePaste}
+              disabled={isLoading}
+              size="sm"
+              variant="outline"
+              className="absolute bottom-4 right-4 z-10"
+            >
+              <ClipboardPaste className="mr-2" />
+              Paste
+            </Button>
           </div>
         </div>
         <div className="flex flex-col h-full">
