@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useTransition, useEffect } from 'react';
+import { useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
 import { Wand2 } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +10,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { reviewCodeAction } from '@/app/actions';
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/hooks/use-auth';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -31,15 +29,6 @@ export default function AnalysisPage() {
   const [result, setResult] = useState<SuggestCodeImprovementsOutput | null>(null);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [user, loading, router]);
-
 
   const handleReview = () => {
     startTransition(async () => {
@@ -56,27 +45,6 @@ export default function AnalysisPage() {
       }
     });
   };
-
-  if (loading || !user) {
-    return (
-       <div className="flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <div className="flex flex-col gap-6 h-full">
-          <Card>
-            <CardHeader>
-              <CardTitle><Skeleton className="h-8 w-32" /></CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Skeleton className="h-[calc(100vh-400px)] min-h-[300px] rounded-md border" />
-            </CardContent>
-          </Card>
-          <Skeleton className="h-10 w-full" />
-        </div>
-        <div className="h-full">
-          <Skeleton className="h-full w-full" />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="flex-1 p-4 md:p-6 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
