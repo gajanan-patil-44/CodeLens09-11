@@ -21,9 +21,9 @@ const SuggestionSchema = z.object({
   explanation: z
     .string()
     .describe(
-      'A detailed explanation of the issue and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets. If the code is already good, explain why it adheres to best practices.'
+      'A detailed explanation of the issue in the original code and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets. If the code is already good, explain why it adheres to best practices.'
     ),
-  codeSnippet: z.string().describe('The relevant code snippet for this category. If no issues are found, this will be the original snippet.'),
+  codeSnippet: z.string().describe('The relevant code snippet from the original code for this category. If no issues are found, this will be the original snippet.'),
 });
 
 const SuggestCodeImprovementsOutputSchema = z.object({
@@ -35,13 +35,13 @@ const SuggestCodeImprovementsOutputSchema = z.object({
       'The complete, improved version of the code. This should only be provided if meaningful improvements were made.'
     ),
   readability: SuggestionSchema.describe(
-    'Suggestions for improving the readability of the code.'
+    'Suggestions for improving the readability of the original code.'
   ),
   efficiency: SuggestionSchema.describe(
-    'Suggestions for improving the efficiency of the code.'
+    'Suggestions for improving the efficiency of the original code.'
   ),
   bugs: SuggestionSchema.describe(
-    'Identification of potential bugs and how to fix them.'
+    'Identification of potential bugs in the original code and how to fix them.'
   ),
   score: z
     .number()
@@ -66,17 +66,19 @@ const prompt = ai.definePrompt({
   name: 'suggestCodeImprovementsPrompt',
   input: {schema: SuggestCodeImprovementsInputSchema},
   output: {schema: SuggestCodeImprovementsOutputSchema},
-  prompt: `You are a principal software engineer at Google with 20 years of experience, specializing in high-performance code and software architecture. Your task is to conduct an expert code review. First, identify the programming language. Then, analyze the given code with a focus on best practices, design patterns, and performance optimizations.
+  prompt: `You are a principal software engineer at Google with 20 years of experience, specializing in high-performance code and software architecture. Your task is to conduct an expert code review of the provided code. First, identify the programming language.
 
-**Crucially, if the code is already well-written, production-ready, and has a high score (9 or 10), do NOT suggest an \`improvedCode\`**. Instead, your explanations for each category should confirm that the code adheres to best practices and explain why.
+**Your analysis must focus exclusively on the original code provided.**
+
+If the original code is already well-written, production-ready, and has a high score (9 or 10), do NOT suggest an \`improvedCode\`. Instead, your explanations for each category should confirm that the code adheres to best practices and explain why.
 
 Your review must include:
-1.  **An optional \`improvedCode\` snippet**. This should only be a complete, optimized version of the code if there are significant improvements to be made. If the code is already excellent, do not provide this field.
-2.  A detailed breakdown for three categories: Readability, Efficiency, and Potential Bugs.
+1.  **An optional \`improvedCode\` snippet**: This should only be a complete, optimized version of the code if there are significant improvements to be made. If the original code is already excellent, do not provide this field.
+2.  **Detailed Analysis of the Original Code**: A breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
-    a.  **Explanation:** A detailed explanation formatted as a **point-wise list** in Markdown. If no issues are found in a category, explain why the code is good in that regard. Use bolding and backticks for emphasis.
-    b.  **Code Snippet:** The specific, isolated code snippet that demonstrates the point. If no issues are found, provide the original snippet and explain why it is a good example.
-3.  An overall quality score for the **original** code on a scale of 1 to 10.
+    a.  **Explanation:** A detailed, point-wise list in Markdown explaining issues found in the **original code**. If no issues are found, explain why the original code is good in that regard. Use simple English suitable for a beginner, with bolding and backticks for emphasis.
+    b.  **Code Snippet:** The specific, isolated code snippet **from the original code** that demonstrates the point. If no issues are found, provide the relevant snippet from the original code and explain why it is a good example.
+3.  **An overall quality score for the original code** on a scale of 1 to 10.
 
 Code to analyze:
 \`\`\`
