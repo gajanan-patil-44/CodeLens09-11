@@ -1,28 +1,71 @@
 'use client';
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
+import { Wand2 } from 'lucide-react';
 
-export default function DashboardPage() {
+import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
+import { reviewCodeAction } from '@/app/actions';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useToast } from '@/hooks/use-toast';
+import SuggestionPanel from '@/components/suggestion-panel';
+
+const CodeEditor = dynamic(() => import('@/components/code-editor'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-full w-full" />,
+});
+
+const initialCode = `function factorial(n) {
+  if (n === 0) {
+    return 1;
+  }
+  return n * factorial(n - 1);
+}`;
+
+export default function AnalysisPage() {
+  const [code, setCode] = useState(initialCode);
+  const [result, setResult] = useState<SuggestCodeImprovementsOutput | null>(
+    null
+  );
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleReview = async () => {
+    setIsLoading(true);
+    setResult(null);
+    const { data, error } = await reviewCodeAction(code);
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error,
+      });
+    } else {
+      setResult(data);
+    }
+    setIsLoading(false);
+  };
+
   return (
-    <div className="p-4 md:p-6">
-      <h1 className="text-2xl font-bold mb-6">Dashboard</h1>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">
-              Analyses Today
-            </CardTitle>
-            <Sparkles className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">0</div>
-            <p className="text-xs text-muted-foreground">
-              No analyses performed yet today.
-            </p>
-          </CardContent>
-        </Card>
+    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
+        <div className="flex flex-col h-full">
+          <header className="h-12 flex items-center justify-between px-4 border-b">
+            <h2 className="text-lg font-semibold">Your Code</h2>
+            <Button onClick={handleReview} disabled={isLoading} size="sm">
+              <Wand2 className="mr-2" />
+              {isLoading ? 'Analyzing...' : 'Analyze Code'}
+            </Button>
+          </header>
+          <div className="flex-1">
+            <CodeEditor value={code} onChange={(value) => setCode(value || '')} />
+          </div>
+        </div>
+        <div className="flex flex-col h-full">
+          <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
