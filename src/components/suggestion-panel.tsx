@@ -1,9 +1,11 @@
+
 'use client';
 
 import dynamic from 'next/dynamic';
 import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle, Beaker } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useState } from 'react';
+import { useTheme } from 'next-themes';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { explainCodeAction, generateTestsAction } from '@/app/actions';
@@ -49,6 +51,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   originalCode,
 }) => {
   const { toast } = useToast();
+  const { resolvedTheme } = useTheme();
   const [isExplainDialogOpen, setIsExplainDialogOpen] = useState(false);
   const [explanation, setExplanation] = useState('');
   const [isExplanationLoading, setIsExplanationLoading] = useState(false);
@@ -87,13 +90,15 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   };
 
   const handleGenerateTests = async () => {
-    if (!result?.improvedCode) return;
+    if (!result?.improvedCode && !originalCode) return;
     setIsTestCasesDialogOpen(true);
     setIsTestCasesLoading(true);
     setTestCases('');
 
+    const codeToTest = result?.improvedCode || originalCode;
+
     const { data, error } = await generateTestsAction(
-      result.improvedCode,
+      codeToTest,
       result.language
     );
 
@@ -170,7 +175,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </div>
               </div>
               <div className="h-[300px] rounded-md border relative">
-                <CodeEditor value={result.improvedCode} readOnly language={language} />
+                <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} />
                 <Button
                   variant="ghost"
                   size="sm"
@@ -191,10 +196,16 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                   <Sparkles className="h-5 w-5 text-primary" />
                   <h4 className="font-semibold text-lg">Well Done!</h4>
                 </div>
-                <Button variant="outline" size="sm" onClick={handleExplain}>
-                  <HelpCircle className="mr-2" />
-                  Why is it good?
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" onClick={handleExplain}>
+                    <HelpCircle className="mr-2" />
+                    Why is it good?
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={handleGenerateTests}>
+                    <Beaker className="mr-2" />
+                    Test Cases
+                  </Button>
+                </div>
               </div>
               <p className="text-sm text-muted-foreground">Your code is already well-optimized. See the detailed analysis below for why it's a great solution.</p>
             </div>
@@ -218,7 +229,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.readability.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} />
+                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} />
                     </div>
                   </div>
                 </AccordionContent>
@@ -238,7 +249,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.efficiency.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} />
+                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} />
                     </div>
                   </div>
                 </AccordionContent>
@@ -258,7 +269,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.bugs.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} />
+                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} />
                     </div>
                   </div>
                 </AccordionContent>
@@ -312,7 +323,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
             </div>
           ) : (
             <div className="h-[60vh] rounded-md border relative">
-              <CodeEditor value={testCases} readOnly language={language} />
+              <CodeEditor value={testCases} readOnly language={language} theme={resolvedTheme} />
               <Button
                 variant="ghost"
                 size="sm"

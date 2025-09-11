@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -10,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import SuggestionPanel from '@/components/suggestion-panel';
+import { useTheme } from 'next-themes';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -30,6 +32,7 @@ export default function AnalysisPage() {
   );
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const { resolvedTheme } = useTheme();
 
   const handleReview = async () => {
     setIsLoading(true);
@@ -96,7 +99,11 @@ export default function AnalysisPage() {
             </div>
           </header>
           <div className="flex-1">
-            <CodeEditor value={code} onChange={(value) => setCode(value || '')} />
+            <CodeEditor
+              value={code}
+              onChange={(value) => setCode(value || '')}
+              theme={resolvedTheme}
+            />
           </div>
         </div>
         <div className="flex flex-col h-full">

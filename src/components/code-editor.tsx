@@ -1,7 +1,7 @@
+
 'use client';
 
 import Editor, { type OnChange, type OnMount } from '@monaco-editor/react';
-import { useTheme } from 'next-themes';
 import { Skeleton } from './ui/skeleton';
 
 interface CodeEditorProps {
@@ -9,6 +9,7 @@ interface CodeEditorProps {
   onChange?: OnChange;
   language?: string;
   readOnly?: boolean;
+  theme?: string;
 }
 
 const CodeEditor: React.FC<CodeEditorProps> = ({
@@ -16,9 +17,8 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
   onChange,
   language = 'javascript',
   readOnly = false,
+  theme,
 }) => {
-  const { resolvedTheme } = useTheme();
-
   const handleEditorDidMount: OnMount = (editor, monaco) => {
     monaco.editor.defineTheme('codelens-dark', {
       base: 'vs-dark',
@@ -46,7 +46,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
       value={value}
       onChange={onChange}
       onMount={handleEditorDidMount}
-      theme={resolvedTheme === 'dark' ? 'codelens-dark' : 'codelens-light'}
+      theme={theme === 'dark' ? 'codelens-dark' : 'codelens-light'}
       options={{
         readOnly,
         minimap: { enabled: false },
