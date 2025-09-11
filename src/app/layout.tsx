@@ -42,16 +42,16 @@ export default function RootLayout({
             <SidebarContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                   <Link href="/" legacyBehavior passHref>
-                    <SidebarMenuButton>
+                   <Link href="/" passHref>
+                    <SidebarMenuButton as="a">
                       <Home />
                       <span>Dashboard</span>
                     </SidebarMenuButton>
                   </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/analysis" legacyBehavior passHref>
-                    <SidebarMenuButton>
+                  <Link href="/analysis" passHref>
+                    <SidebarMenuButton as="a">
                       <Wand2 />
                       <span>Code Analysis</span>
                     </SidebarMenuButton>
