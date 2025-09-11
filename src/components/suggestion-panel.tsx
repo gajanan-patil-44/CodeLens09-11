@@ -1,12 +1,12 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle } from 'lucide-react';
+import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle, Beaker } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useState } from 'react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
-import { explainCodeAction } from '@/app/actions';
+import { explainCodeAction, generateTestsAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -52,6 +52,10 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   const [isExplainDialogOpen, setIsExplainDialogOpen] = useState(false);
   const [explanation, setExplanation] = useState('');
   const [isExplanationLoading, setIsExplanationLoading] = useState(false);
+  const [isTestCasesDialogOpen, setIsTestCasesDialogOpen] = useState(false);
+  const [testCases, setTestCases] = useState('');
+  const [isTestCasesLoading, setIsTestCasesLoading] = useState(false);
+  
   const language = result?.language || 'javascript';
 
   const handleCopy = (text: string) => {
@@ -80,6 +84,30 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
       setExplanation(data.explanation);
     }
     setIsExplanationLoading(false);
+  };
+
+  const handleGenerateTests = async () => {
+    if (!result?.improvedCode) return;
+    setIsTestCasesDialogOpen(true);
+    setIsTestCasesLoading(true);
+    setTestCases('');
+
+    const { data, error } = await generateTestsAction(
+      result.improvedCode,
+      result.language
+    );
+
+    if (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: error,
+      });
+      setIsTestCasesDialogOpen(false);
+    } else if (data) {
+      setTestCases(data.testCases);
+    }
+    setIsTestCasesLoading(false);
   };
 
   const getScoreColor = (score: number) => {
@@ -130,10 +158,16 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                   <Sparkles className="h-5 w-5 text-primary" />
                   <h4 className="font-semibold text-lg">Improved Code</h4>
                 </div>
-                <Button variant="outline" size="sm" onClick={handleExplain}>
-                  <HelpCircle className="mr-2" />
-                  Explain
-                </Button>
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm" onClick={handleExplain}>
+                    <HelpCircle className="mr-2" />
+                    Explain
+                  </Button>
+                   <Button variant="outline" size="sm" onClick={handleGenerateTests}>
+                    <Beaker className="mr-2" />
+                    Test Cases
+                  </Button>
+                </div>
               </div>
               <div className="h-[300px] rounded-md border relative">
                 <CodeEditor value={result.improvedCode} readOnly language={language} />
@@ -263,6 +297,32 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 {explanation}
               </ReactMarkdown>
             </ScrollArea>
+          )}
+        </DialogContent>
+      </Dialog>
+      <Dialog open={isTestCasesDialogOpen} onOpenChange={setIsTestCasesDialogOpen}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Generated Test Cases</DialogTitle>
+          </DialogHeader>
+          {isTestCasesLoading ? (
+            <div className="space-y-4 py-8">
+              <Skeleton className="h-8 w-1/4" />
+              <Skeleton className="h-[400px] w-full" />
+            </div>
+          ) : (
+            <div className="h-[60vh] rounded-md border relative">
+              <CodeEditor value={testCases} readOnly language={language} />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="absolute top-2 right-2"
+                onClick={() => handleCopy(testCases)}
+              >
+                <Copy className="mr-2 h-4 w-4" />
+                Copy
+              </Button>
+            </div>
           )}
         </DialogContent>
       </Dialog>

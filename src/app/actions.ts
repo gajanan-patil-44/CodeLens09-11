@@ -8,6 +8,10 @@ import {
   aiProvidesCodeExplanations,
   type AiProvidesCodeExplanationsOutput,
 } from '@/ai/flows/ai-provides-code-explanations';
+import {
+  generateTestCases,
+  type GenerateTestCasesOutput,
+} from '@/ai/flows/ai-generates-test-cases';
 
 export async function reviewCodeAction(
   code: string
@@ -44,6 +48,26 @@ export async function explainCodeAction(
     return {
       data: null,
       error: 'An unexpected error occurred while generating the explanation. Please try again.',
+    };
+  }
+}
+
+export async function generateTestsAction(
+  code: string,
+  language: string
+): Promise<{ data: GenerateTestCasesOutput | null; error: string | null }> {
+  if (!code.trim()) {
+    return { data: null, error: 'Code cannot be empty.' };
+  }
+
+  try {
+    const result = await generateTestCases({ code, language });
+    return { data: result, error: null };
+  } catch (e) {
+    console.error('Test case generation failed:', e);
+    return {
+      data: null,
+      error: 'An unexpected error occurred while generating test cases. Please try again.',
     };
   }
 }
