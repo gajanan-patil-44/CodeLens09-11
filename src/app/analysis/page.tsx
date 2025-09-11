@@ -99,7 +99,6 @@ export default function AnalysisPage() {
           <SuggestionPanel
             result={result}
             isLoading={isPending}
-            language={result?.language || 'javascript'}
           />
         </div>
     </div>

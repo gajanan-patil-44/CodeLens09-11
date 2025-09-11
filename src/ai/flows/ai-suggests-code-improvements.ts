@@ -29,6 +29,7 @@ const SuggestCodeImprovementsOutputSchema = z.object({
   bugs: Suggestion.describe('Identification of potential bugs, logic errors, or edge cases that might have been missed. If code is perfect, just say so.'),
   overall: z.string().describe('A summary of the findings. Start by saying if the code is good or needs improvement.'),
   language: z.string().describe('The detected programming language of the code.'),
+  score: z.number().min(0).max(10).describe('An overall quality score for the code, out of 10.'),
 });
 export type SuggestCodeImprovementsOutput = z.infer<
   typeof SuggestCodeImprovementsOutputSchema
@@ -47,6 +48,8 @@ const prompt = ai.definePrompt({
   prompt: `You are an expert software architect and code reviewer. Your task is to first identify the programming language of the code provided. Then, analyze the given code and provide a comprehensive review covering three key areas: Readability, Efficiency, and Potential Bugs.
 
 For each area, provide a title, a detailed recommendation, and an optional improved code snippet if applicable. If the code in a specific area is already excellent, state that and explain why.
+
+Based on your analysis, provide an overall quality score for the code on a scale of 1 to 10, where 1 is poor and 10 is excellent.
 
 Finally, provide an overall summary of your findings and the detected language.
 

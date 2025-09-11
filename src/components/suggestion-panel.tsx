@@ -18,6 +18,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from './ui/scroll-area';
+import { Badge } from './ui/badge';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -27,7 +28,6 @@ const CodeEditor = dynamic(() => import('@/components/code-editor'), {
 interface SuggestionPanelProps {
   result: SuggestCodeImprovementsOutput | null;
   isLoading: boolean;
-  language: string;
 }
 
 const SuggestionCategory = ({
@@ -37,7 +37,7 @@ const SuggestionCategory = ({
   codeSnippet,
   language,
 }: {
-  title: string;
+  title:string;
   icon: React.ReactNode;
   recommendation: string;
   codeSnippet?: string | null;
@@ -67,9 +67,9 @@ const SuggestionCategory = ({
 const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   result,
   isLoading,
-  language,
 }) => {
   const { toast } = useToast();
+  const language = result?.language || 'javascript';
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
@@ -138,8 +138,13 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
         <div className="p-4 border-b">
             <Alert>
               <BrainCircuit className="h-4 w-4" />
-              <AlertTitle className='font-bold'>Overall Assessment</AlertTitle>
-              <AlertDescription>{result.overall}</AlertDescription>
+              <div className='flex items-center justify-between'>
+                <AlertTitle className='font-bold'>Overall Assessment</AlertTitle>
+                <Badge variant={result.score > 8 ? "default" : result.score > 5 ? "secondary" : "destructive"}>
+                  Score: {result.score}/10
+                </Badge>
+              </div>
+              <AlertDescription className="mt-2">{result.overall}</AlertDescription>
             </Alert>
         </div>
       
