@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { CheckCircle2, Copy, Download, ThumbsUp, Lightbulb, Bug, BrainCircuit } from 'lucide-react';
+import { CheckCircle2, Copy, ThumbsUp, Lightbulb, Bug, BrainCircuit } from 'lucide-react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -10,7 +10,6 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -42,69 +41,48 @@ const SuggestionCategory = ({
   recommendation: string;
   codeSnippet?: string | null;
   language: string;
-}) => (
-  <div className="space-y-4">
-    <div>
-      <h3 className="font-semibold flex items-center gap-2">
-        {icon}
-        {title}
-      </h3>
-      <p className="text-sm text-muted-foreground whitespace-pre-wrap mt-2">
-        {recommendation}
-      </p>
-    </div>
-    {codeSnippet && (
-      <div>
-        <h4 className="text-sm font-semibold mb-2">Suggested Code:</h4>
-        <div className="h-[200px] rounded-md border">
-          <CodeEditor value={codeSnippet} readOnly language={language} />
-        </div>
-      </div>
-    )}
-  </div>
-);
-
-const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
-  result,
-  isLoading,
 }) => {
   const { toast } = useToast();
-  const language = result?.language || 'javascript';
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
     toast({ title: 'Success', description: 'Code copied to clipboard.' });
   };
+  
+  return (
+    <div className="space-y-4">
+      <div>
+        <h3 className="font-semibold flex items-center gap-2">
+          {icon}
+          {title}
+        </h3>
+        <p className="text-sm text-muted-foreground whitespace-pre-wrap mt-2">
+          {recommendation}
+        </p>
+      </div>
+      {codeSnippet && (
+        <div className="space-y-2">
+          <div className="flex justify-between items-center">
+            <h4 className="text-sm font-semibold">Suggested Code:</h4>
+            <Button variant="ghost" size="sm" onClick={() => handleCopy(codeSnippet)}>
+              <Copy className="mr-2 h-4 w-4" />
+              Copy
+            </Button>
+          </div>
+          <div className="h-[200px] rounded-md border">
+            <CodeEditor value={codeSnippet} readOnly language={language} />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+};
 
-  const handleDownload = () => {
-    if (!result) return;
-    const allCode = [
-      result.readability.codeSnippet,
-      result.efficiency.codeSnippet,
-      result.bugs.codeSnippet,
-    ]
-      .filter(Boolean)
-      .join('\n\n---\n\n');
-
-    if (!allCode) {
-      toast({
-        variant: 'destructive',
-        title: 'Nothing to download',
-        description: 'There are no code snippets to download.',
-      });
-      return;
-    }
-
-    const blob = new Blob([allCode], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `improved-code.${language.split('-')[0]}`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
+const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
+  result,
+  isLoading,
+}) => {
+  const language = result?.language || 'javascript';
 
   const renderContent = () => {
     if (isLoading) {
@@ -131,8 +109,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
       );
     }
     
-    const hasSuggestions = result.readability.codeSnippet || result.efficiency.codeSnippet || result.bugs.codeSnippet;
-
     return (
       <div className="flex flex-col h-full">
         <div className="p-4 border-b">
@@ -186,22 +162,6 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
             </TabsContent>
           </ScrollArea>
         </Tabs>
-
-        {hasSuggestions && (
-          <CardFooter className="gap-2 border-t pt-4">
-            <Button
-              variant="outline"
-              onClick={() => handleCopy([result.readability.codeSnippet, result.efficiency.codeSnippet, result.bugs.codeSnippet].filter(Boolean).join('\n\n'))}
-            >
-              <Copy />
-              Copy All Code
-            </Button>
-            <Button variant="outline" onClick={handleDownload}>
-              <Download />
-              Download All
-            </Button>
-          </CardFooter>
-        )}
       </div>
     );
   };
