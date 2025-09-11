@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Wand2, ClipboardPaste } from 'lucide-react';
+import { Wand2 } from 'lucide-react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { reviewCodeAction } from '@/app/actions';
@@ -47,33 +47,6 @@ export default function AnalysisPage() {
     setIsLoading(false);
   };
   
-  const handlePaste = async () => {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text) {
-        setCode(text);
-        toast({
-          title: 'Success',
-          description: 'Code pasted from clipboard.',
-        });
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'Clipboard is empty or does not contain text.',
-        });
-      }
-    } catch (err) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description:
-          'Failed to read from clipboard. Please check browser permissions.',
-      });
-    }
-  };
-
-
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
@@ -87,16 +60,6 @@ export default function AnalysisPage() {
           </header>
           <div className="flex-1 relative">
             <CodeEditor value={code} onChange={(value) => setCode(value || '')} />
-            <Button
-              onClick={handlePaste}
-              disabled={isLoading}
-              size="sm"
-              variant="outline"
-              className="absolute bottom-4 right-4 z-10"
-            >
-              <ClipboardPaste className="mr-2" />
-              Paste
-            </Button>
           </div>
         </div>
         <div className="flex flex-col h-full">
