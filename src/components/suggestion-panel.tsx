@@ -141,12 +141,28 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                   variant="ghost"
                   size="sm"
                   className="absolute top-2 right-2"
-                  onClick={() => handleCopy(result.improvedCode)}
+                  onClick={() => handleCopy(result.improvedCode!)}
                 >
                   <Copy className="mr-2 h-4 w-4" />
                   Copy
                 </Button>
               </div>
+            </div>
+          )}
+          
+          { !result.improvedCode && (
+              <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-primary" />
+                  <h4 className="font-semibold text-lg">Well Done!</h4>
+                </div>
+                <Button variant="outline" size="sm" onClick={handleExplain}>
+                  <HelpCircle className="mr-2" />
+                  Why is it good?
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground">Your code is already well-optimized. See the detailed analysis below for why it's a great solution.</p>
             </div>
           )}
 

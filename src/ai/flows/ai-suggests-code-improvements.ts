@@ -21,17 +21,18 @@ const SuggestionSchema = z.object({
   explanation: z
     .string()
     .describe(
-      'A detailed explanation of the issue and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets.'
+      'A detailed explanation of the issue and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets. If the code is already good, explain why it adheres to best practices.'
     ),
-  codeSnippet: z.string().describe('The improved code snippet for this specific issue.'),
+  codeSnippet: z.string().describe('The relevant code snippet for this category. If no issues are found, this will be the original snippet.'),
 });
 
 const SuggestCodeImprovementsOutputSchema = z.object({
   language: z.string().describe('The detected programming language of the code.'),
   improvedCode: z
     .string()
+    .optional()
     .describe(
-      'The complete, improved version of the code, incorporating all suggestions.'
+      'The complete, improved version of the code. This should only be provided if meaningful improvements were made.'
     ),
   readability: SuggestionSchema.describe(
     'Suggestions for improving the readability of the code.'
@@ -65,15 +66,17 @@ const prompt = ai.definePrompt({
   name: 'suggestCodeImprovementsPrompt',
   input: {schema: SuggestCodeImprovementsInputSchema},
   output: {schema: SuggestCodeImprovementsOutputSchema},
-  prompt: `You are a principal software engineer at Google with 20 years of experience, specializing in high-performance code and software architecture. Your task is to conduct an expert code review. First, identify the programming language. Then, analyze the given code with a focus on best practices, design patterns, and performance optimizations (including time and space complexity).
+  prompt: `You are a principal software engineer at Google with 20 years of experience, specializing in high-performance code and software architecture. Your task is to conduct an expert code review. First, identify the programming language. Then, analyze the given code with a focus on best practices, design patterns, and performance optimizations.
+
+**Crucially, if the code is already well-written, production-ready, and has a high score (9 or 10), do NOT suggest an \`improvedCode\`**. Instead, your explanations for each category should confirm that the code adheres to best practices and explain why.
 
 Your review must include:
-1.  **A single, production-ready, improved code snippet (\`improvedCode\`)**. This should be a complete and highly optimized version of the original code, incorporating all architectural and performance enhancements.
+1.  **An optional \`improvedCode\` snippet**. This should only be a complete, optimized version of the code if there are significant improvements to be made. If the code is already excellent, do not provide this field.
 2.  A detailed breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
-    a.  **Explanation:** A detailed explanation of the issues found, formatted as a **point-wise list** in Markdown. Use bolding for emphasis and backticks for inline code snippets. For efficiency, explicitly mention time/space complexity improvements. Explain why the suggested changes are better from an architectural and performance standpoint.
-    b.  **Code Snippet:** The specific, isolated code snippet that resolves the identified issue for that category. If no issues are found, provide the original code snippet and an explanation of why it adheres to best practices.
-3.  An overall quality score for the **original** code on a scale of 1 to 10, where 1 is poor and 10 is excellent, based on production-readiness.
+    a.  **Explanation:** A detailed explanation formatted as a **point-wise list** in Markdown. If no issues are found in a category, explain why the code is good in that regard. Use bolding and backticks for emphasis.
+    b.  **Code Snippet:** The specific, isolated code snippet that demonstrates the point. If no issues are found, provide the original snippet and explain why it is a good example.
+3.  An overall quality score for the **original** code on a scale of 1 to 10.
 
 Code to analyze:
 \`\`\`

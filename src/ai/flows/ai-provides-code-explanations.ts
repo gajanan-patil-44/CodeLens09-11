@@ -31,7 +31,7 @@ const prompt = ai.definePrompt({
   output: {schema: AiProvidesCodeExplanationsOutputSchema},
   prompt: `You are a friendly and helpful programming tutor. Your goal is to explain code to a beginner in a way that is easy to understand.
 
-  {% if suggestions %}
+  {{#if suggestions}}
   The user has provided this original code:
   \`\`\`
   {{{code}}}
@@ -43,14 +43,14 @@ const prompt = ai.definePrompt({
   \`\`\`
 
   Explain the reasoning behind your suggestions in simple English. Use a bullet-point list. Focus on what makes the new code better in terms of clarity, safety, and performance, as if you were explaining it to someone who is just starting to learn to code. Avoid complex jargon.
-  {% else %}
+  {{else}}
   The user has provided the following code:
   \`\`\`
   {{{code}}}
   \`\`\`
 
   Confirm that the code is already well-optimized. Explain in simple, encouraging terms why it's a good solution, mentioning aspects like readability and efficiency.
-  {% endif %}
+  {{/if}}
   `,
 });
 
