@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Wand2 } from 'lucide-react';
+import { Wand2, ClipboardPaste } from 'lucide-react';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { reviewCodeAction } from '@/app/actions';
@@ -46,6 +46,33 @@ export default function AnalysisPage() {
     }
     setIsLoading(false);
   };
+  
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        setCode(text);
+        toast({
+          title: 'Success',
+          description: 'Code pasted from clipboard.',
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Clipboard is empty or does not contain text.',
+        });
+      }
+    } catch (err) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description:
+          'Failed to read from clipboard. Please check browser permissions.',
+      });
+    }
+  };
+
 
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
@@ -53,10 +80,21 @@ export default function AnalysisPage() {
         <div className="flex flex-col h-full">
           <header className="h-12 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
-            <Button onClick={handleReview} disabled={isLoading} size="sm">
-              <Wand2 className="mr-2" />
-              {isLoading ? 'Analyzing...' : 'Analyze Code'}
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                onClick={handlePaste}
+                disabled={isLoading}
+                size="sm"
+                variant="outline"
+              >
+                <ClipboardPaste className="mr-2" />
+                Paste
+              </Button>
+              <Button onClick={handleReview} disabled={isLoading} size="sm">
+                <Wand2 className="mr-2" />
+                {isLoading ? 'Analyzing...' : 'Analyze Code'}
+              </Button>
+            </div>
           </header>
           <div className="flex-1">
             <CodeEditor value={code} onChange={(value) => setCode(value || '')} />
