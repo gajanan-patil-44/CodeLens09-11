@@ -208,15 +208,7 @@ const Sidebar = React.forwardRef<
             }
             side={side}
           >
-            <SheetHeader className="p-2 border-b border-sidebar-border">
-                <SheetTitle className="text-left">
-                    <div className="flex items-center gap-2">
-                        <Logo />
-                        <span className="text-lg font-semibold">CodeLens</span>
-                    </div>
-                </SheetTitle>
-            </SheetHeader>
-            <div className="flex h-full w-full flex-col">{children}</div>
+            {children}
           </SheetContent>
         </Sheet>
       )
@@ -771,5 +763,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-
-    

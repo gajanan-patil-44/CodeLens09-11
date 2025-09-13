@@ -48,8 +48,8 @@ function AppLayout({
         <SidebarProvider defaultOpen={false}>
           <Sidebar>
             <SidebarHeader>
-              <div className="flex items-center gap-2">
-                <Logo className="text-blue-500" />
+              <div className={cn("flex items-center gap-2", isLoading && "animate-pulse")}>
+                <Logo className="h-5 w-5 text-blue-500" />
                 <span className="bg-gradient-to-r from-blue-500 to-orange-500 bg-clip-text text-lg font-extrabold text-transparent">
                   CodeLens
                 </span>
@@ -83,8 +83,8 @@ function AppLayout({
             <header className="flex h-12 items-center justify-between border-b px-4 md:px-6">
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
-                <div className="flex items-center gap-2">
-                  <Logo className={cn('text-blue-500', isLoading && 'animate-pulse')} />
+                <div className={cn("flex items-center gap-2", isLoading && "animate-pulse")}>
+                  <Logo className="h-5 w-5 text-blue-500" />
                   <span className="bg-gradient-to-r from-blue-500 to-orange-500 bg-clip-text text-base font-extrabold text-transparent">
                     CodeLens
                   </span>
