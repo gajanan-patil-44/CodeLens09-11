@@ -40,7 +40,7 @@ function AppLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -49,8 +49,8 @@ function AppLayout({
           <Sidebar>
             <SidebarHeader>
               <div className="flex items-center gap-2">
-                <Logo />
-                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-lg font-semibold text-transparent">
+                <Logo className="text-blue-500" />
+                <span className="bg-gradient-to-r from-blue-500 to-orange-500 bg-clip-text text-lg font-extrabold text-transparent">
                   CodeLens
                 </span>
               </div>
@@ -84,8 +84,8 @@ function AppLayout({
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <div className="flex items-center gap-2">
-                  <Logo className={cn(isLoading && 'animate-pulse')} />
-                  <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-base font-semibold text-transparent">
+                  <Logo className={cn('text-blue-500', isLoading && 'animate-pulse')} />
+                  <span className="bg-gradient-to-r from-blue-500 to-orange-500 bg-clip-text text-base font-extrabold text-transparent">
                     CodeLens
                   </span>
                 </div>
