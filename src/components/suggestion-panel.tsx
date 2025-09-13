@@ -123,7 +123,17 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   
   const renderContent = () => {
     if (isLoading) {
-      return null;
+      return (
+        <div className="flex h-full min-h-[400px] items-center justify-center text-center p-4">
+          <div className="flex flex-col items-center">
+            <Loader2 className="h-12 w-12 text-muted-foreground animate-spin" />
+            <h3 className="mt-4 text-lg font-medium">AI is analyzing your code...</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Please wait a moment.
+            </p>
+          </div>
+        </div>
+      );
     }
 
     if (!result) {
@@ -336,5 +346,3 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 };
 
 export default SuggestionPanel;
-
-    
