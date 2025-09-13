@@ -109,7 +109,6 @@ export default function AnalysisPage() {
   };
 
   return (
-    <>
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         <div className="flex flex-col h-full bg-card overflow-hidden">
@@ -150,6 +149,5 @@ export default function AnalysisPage() {
         </div>
       </div>
     </main>
-    </>
   );
 }
