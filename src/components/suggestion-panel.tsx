@@ -2,7 +2,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle, Beaker } from 'lucide-react';
+import { Copy, Wand2, BookOpen, Zap, Bug, Sparkles, HelpCircle, Beaker, Loader2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useState } from 'react';
 import { useTheme } from 'next-themes';
@@ -124,10 +124,12 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   const renderContent = () => {
     if (isLoading) {
       return (
-        <div className="space-y-4 p-4">
-          <Skeleton className="h-8 w-1/2" />
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-[300px] w-full" />
+        <div className="flex h-full min-h-[400px] flex-col items-center justify-center text-center p-4">
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
+          <h3 className="mt-4 text-lg font-medium">Analyzing your code...</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            The AI is working its magic. This may take a few moments.
+          </p>
         </div>
       );
     }
