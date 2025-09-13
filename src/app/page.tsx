@@ -97,7 +97,8 @@ export default function AnalysisPage() {
   return (
     <main className="flex-1 flex flex-col">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-        <div className="flex flex-col h-[calc(100vh-3rem)] bg-card">
+        {/* Left Panel: Code Editor */}
+        <div className="flex flex-col h-[50vh] md:h-[calc(100vh-3rem)] bg-card">
           <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
             <div className="flex items-center gap-2">
@@ -128,8 +129,12 @@ export default function AnalysisPage() {
             />
           </div>
         </div>
-        <div className="bg-card">
-          <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+
+        {/* Right Panel: AI Analysis */}
+        <div className="flex flex-col h-[50vh] md:h-[calc(100vh-3rem)] bg-card">
+          <ScrollArea className="h-full">
+            <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+          </ScrollArea>
         </div>
       </div>
     </main>
