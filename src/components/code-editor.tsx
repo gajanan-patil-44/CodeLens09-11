@@ -25,7 +25,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
     monaco.editor.defineTheme('codelens-dark', {
       base: 'vs-dark',
       inherit: true,
-      rules: [], // Inherit rules from vs-dark
+      rules: [],
       colors: {
         'editor.background': '#020817', // Match app dark background
       },
@@ -34,7 +34,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
     monaco.editor.defineTheme('codelens-light', {
       base: 'vs',
       inherit: true,
-      rules: [], // Inherit rules from vs
+      rules: [],
       colors: {
         'editor.background': '#FFFFFF', // Match app light background
       },
