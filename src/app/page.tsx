@@ -100,7 +100,7 @@ export default function AnalysisPage() {
 
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
-      <div className="grid h-full grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         <div className="flex flex-col h-full bg-card overflow-hidden">
           <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
