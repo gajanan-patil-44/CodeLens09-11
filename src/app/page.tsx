@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import SuggestionPanel from '@/components/suggestion-panel';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useAppContext } from '@/context/app-context';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -33,7 +34,7 @@ export default function AnalysisPage() {
   const [result, setResult] = useState<SuggestCodeImprovementsOutput | null>(
     null
   );
-  const [isLoading, setIsLoading] = useState(false);
+  const { isLoading, setIsLoading } = useAppContext();
   const { toast } = useToast();
   const { resolvedTheme } = useTheme();
 
@@ -98,7 +99,7 @@ export default function AnalysisPage() {
   };
 
   return (
-    <main className="h-[calc(100vh-3rem)] overflow-hidden">
+    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
       <div className="grid h-full grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         <div className="flex flex-col h-full bg-card overflow-hidden">
           <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">

@@ -33,6 +33,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { useAppContext } from '@/context/app-context';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -58,6 +59,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
   const [isTestCasesDialogOpen, setIsTestCasesDialogOpen] = useState(false);
   const [testCases, setTestCases] = useState('');
   const [isTestCasesLoading, setIsTestCasesLoading] = useState(false);
+  const { setIsLoading: setAppIsLoading } = useAppContext();
   
   const language = result?.language || 'javascript';
 
@@ -70,6 +72,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
     setIsExplainDialogOpen(true);
     setIsExplanationLoading(true);
     setExplanation('');
+    setAppIsLoading(true);
 
     const { data, error } = await explainCodeAction(
       originalCode,
@@ -87,6 +90,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
       setExplanation(data.explanation);
     }
     setIsExplanationLoading(false);
+    setAppIsLoading(false);
   };
 
   const handleGenerateTests = async () => {
@@ -94,6 +98,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
     setIsTestCasesDialogOpen(true);
     setIsTestCasesLoading(true);
     setTestCases('');
+    setAppIsLoading(true);
 
     const codeToTest = result?.improvedCode || originalCode;
 
@@ -113,6 +118,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
       setTestCases(data.testCases);
     }
     setIsTestCasesLoading(false);
+    setAppIsLoading(false);
   };
 
   const getScoreColor = (score: number) => {
@@ -167,12 +173,12 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 <h4 className="font-semibold text-lg">Improved Code</h4>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
-                <Button variant="outline" size="sm" onClick={handleExplain}>
-                  <HelpCircle className="mr-2" />
+                <Button variant="outline" size="sm" onClick={handleExplain} disabled={isExplanationLoading || isTestCasesLoading}>
+                  {isExplanationLoading ? <Loader2 className="animate-spin" /> : <HelpCircle />}
                   Explain
                 </Button>
-                 <Button variant="outline" size="sm" onClick={handleGenerateTests}>
-                  <Beaker className="mr-2" />
+                 <Button variant="outline" size="sm" onClick={handleGenerateTests} disabled={isTestCasesLoading || isExplanationLoading}>
+                  {isTestCasesLoading ? <Loader2 className="animate-spin" /> : <Beaker />}
                   Test Cases
                 </Button>
               </div>
@@ -200,12 +206,12 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 <h4 className="font-semibold text-lg">Well Done!</h4>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
-                <Button variant="outline" size="sm" onClick={handleExplain}>
-                  <HelpCircle className="mr-2" />
+                <Button variant="outline" size="sm" onClick={handleExplain} disabled={isExplanationLoading || isTestCasesLoading}>
+                  {isExplanationLoading ? <Loader2 className="animate-spin" /> : <HelpCircle />}
                   Why is it good?
                 </Button>
-                <Button variant="outline" size="sm" onClick={handleGenerateTests}>
-                  <Beaker className="mr-2" />
+                <Button variant="outline" size="sm" onClick={handleGenerateTests} disabled={isTestCasesLoading || isExplanationLoading}>
+                   {isTestCasesLoading ? <Loader2 className="animate-spin" /> : <Beaker />}
                   Test Cases
                 </Button>
               </div>
@@ -302,9 +308,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
           </DialogHeader>
           {isExplanationLoading ? (
             <div className="space-y-4 py-8">
-              <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-5/6" />
+              <div className="flex justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+              </div>
             </div>
           ) : (
             <ScrollArea className="max-h-[60vh] pr-4">
@@ -322,8 +328,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
           </DialogHeader>
           {isTestCasesLoading ? (
             <div className="space-y-4 py-8">
-              <Skeleton className="h-8 w-1/4" />
-              <Skeleton className="h-[400px] w-full" />
+               <div className="flex justify-center">
+                <Loader2 className="h-8 w-8 animate-spin" />
+              </div>
             </div>
           ) : (
             <div className="h-[60vh] rounded-md border relative">

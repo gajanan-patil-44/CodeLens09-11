@@ -19,13 +19,16 @@ import { Logo } from '@/components/logo';
 import { Code, History } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { AppProvider, useAppContext } from '@/context/app-context';
+import { cn } from '@/lib/utils';
 
-export default function RootLayout({
+function AppLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  const { isLoading } = useAppContext();
 
   return (
     <html lang="en" className="dark">
@@ -47,7 +50,9 @@ export default function RootLayout({
             <SidebarHeader>
               <div className="flex items-center gap-2">
                 <Logo />
-                <span className="text-lg font-semibold">CodeLens</span>
+                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-lg font-semibold text-transparent">
+                  CodeLens
+                </span>
               </div>
             </SidebarHeader>
             <SidebarContent>
@@ -79,8 +84,10 @@ export default function RootLayout({
               <div className="flex items-center gap-4">
                 <SidebarTrigger />
                 <div className="flex items-center gap-2">
-                  <Logo />
-                  <span className="text-base font-semibold">CodeLens</span>
+                  <Logo className={cn(isLoading && 'animate-pulse')} />
+                  <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-base font-semibold text-transparent">
+                    CodeLens
+                  </span>
                 </div>
               </div>
               <div></div>
@@ -92,4 +99,17 @@ export default function RootLayout({
       </body>
     </html>
   );
+}
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <AppProvider>
+      <AppLayout>{children}</AppLayout>
+    </AppProvider>
+  )
 }
