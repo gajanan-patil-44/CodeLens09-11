@@ -83,4 +83,7 @@
   .markdown-content code {
     @apply bg-muted text-muted-foreground rounded-sm px-1 py-0.5 font-code text-sm;
   }
+  .markdown-content ul {
+    @apply list-disc list-inside space-y-2;
+  }
 }
