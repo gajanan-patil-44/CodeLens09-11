@@ -183,7 +183,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </Button>
               </div>
             </div>
-            <div className="h-[300px] rounded-md border relative">
+            <div className="rounded-md border relative">
               <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} formatOnLoad />
               <Button
                 variant="ghost"
