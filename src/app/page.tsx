@@ -65,10 +65,6 @@ export default function AnalysisPage() {
       const existingHistory: HistoryItem[] = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
       const newHistory = [historyItem, ...existingHistory];
       localStorage.setItem('analysisHistory', JSON.stringify(newHistory));
-      toast({
-        title: 'Success',
-        description: 'Analysis saved to your history.',
-      });
     } catch (e) {
       console.error("Failed to save to history:", e);
       toast({
@@ -133,11 +129,13 @@ export default function AnalysisPage() {
             </div>
           </header>
           <div className="flex-1 relative min-h-0">
-            <CodeEditor
-              value={code}
-              onChange={(value) => setCode(value || '')}
-              theme={resolvedTheme}
-            />
+            <ScrollArea className="h-full">
+              <CodeEditor
+                value={code}
+                onChange={(value) => setCode(value || '')}
+                theme={resolvedTheme}
+              />
+            </ScrollArea>
           </div>
         </div>
         <div className="flex flex-col h-full min-h-0 bg-card overflow-hidden">
