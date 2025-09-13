@@ -13,16 +13,20 @@ import {
   SidebarMenuButton,
   SidebarInset,
   SidebarTrigger,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
-import { Code } from 'lucide-react';
+import { Code, History } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+
   return (
     <html lang="en" className="dark">
       <head>
@@ -50,14 +54,25 @@ export default function RootLayout({
               <SidebarMenu>
                 <SidebarMenuItem>
                   <Link href="/" passHref>
-                    <SidebarMenuButton as="a">
+                    <SidebarMenuButton as="a" isActive={pathname === '/'}>
                       <Code />
                       <span>Analysis</span>
                     </SidebarMenuButton>
                   </Link>
                 </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <Link href="/history" passHref>
+                    <SidebarMenuButton as="a" isActive={pathname.startsWith('/history')}>
+                      <History />
+                      <span>History</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
+            <SidebarFooter>
+              {/* Can add elements to the footer later */}
+            </SidebarFooter>
           </Sidebar>
           <SidebarInset>
             <header className="flex h-12 items-center justify-between border-b px-4 md:px-6">

@@ -1,12 +1,15 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { Wand2, ClipboardPaste } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useRouter } from 'next/navigation';
+import { v4 as uuidv4 } from 'uuid';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
+import type { HistoryItem } from '@/lib/types';
 import { reviewCodeAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -34,6 +37,7 @@ export default function AnalysisPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const { resolvedTheme } = useTheme();
+  const router = useRouter();
 
   const handleReview = async () => {
     setIsLoading(true);
@@ -45,11 +49,45 @@ export default function AnalysisPage() {
         title: 'Error',
         description: error,
       });
-    } else {
+    } else if (data) {
       setResult(data);
+      saveToHistory(data);
     }
     setIsLoading(false);
   };
+  
+  const saveToHistory = (analysisResult: SuggestCodeImprovementsOutput) => {
+    try {
+      const historyItem: HistoryItem = {
+        id: uuidv4(),
+        code: code,
+        result: analysisResult,
+        timestamp: new Date().toISOString(),
+      };
+      const existingHistory: HistoryItem[] = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
+      const newHistory = [historyItem, ...existingHistory];
+      localStorage.setItem('analysisHistory', JSON.stringify(newHistory));
+      
+      toast({
+        title: 'Analysis Saved',
+        description: 'The result has been saved to your history.',
+        action: (
+          <Button variant="outline" size="sm" onClick={() => router.push('/history')}>
+            View History
+          </Button>
+        ),
+      });
+
+    } catch (e) {
+      console.error("Failed to save to history:", e);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not save the analysis to your history.',
+      });
+    }
+  };
+
 
   const handlePaste = async () => {
     try {
