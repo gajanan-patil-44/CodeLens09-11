@@ -67,11 +67,6 @@ export default function AnalysisPage() {
       localStorage.setItem('analysisHistory', JSON.stringify(newHistory));
     } catch (e) {
       console.error("Failed to save to history:", e);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Could not save the analysis to your history.',
-      });
     }
   };
 
@@ -129,13 +124,11 @@ export default function AnalysisPage() {
             </div>
           </header>
           <div className="flex-1 relative min-h-0">
-            <ScrollArea className="h-full">
-              <CodeEditor
-                value={code}
-                onChange={(value) => setCode(value || '')}
-                theme={resolvedTheme}
-              />
-            </ScrollArea>
+            <CodeEditor
+              value={code}
+              onChange={(value) => setCode(value || '')}
+              theme={resolvedTheme}
+            />
           </div>
         </div>
         <div className="flex flex-col h-full min-h-0 bg-card overflow-hidden">
