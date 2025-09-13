@@ -1,3 +1,4 @@
+
 'use client';
 
 import './globals.css';
@@ -14,7 +15,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
-import { Code, Settings } from 'lucide-react';
+import { Code } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RootLayout({
@@ -37,7 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
+        <SidebarProvider defaultOpen={false}>
           <Sidebar>
             <SidebarHeader>
               <div className="flex items-center gap-2">
