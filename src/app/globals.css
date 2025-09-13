@@ -46,8 +46,8 @@
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 184 27% 60%;
-    --accent-foreground: 184 27% 15%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
@@ -81,7 +81,7 @@
     @apply font-semibold text-primary;
   }
   .markdown-content code {
-    @apply bg-muted text-accent-foreground rounded-sm px-1 py-0.5 font-code text-sm;
+    @apply bg-accent text-accent-foreground rounded-sm px-1 py-0.5 font-code text-sm;
   }
   .markdown-content ul {
     @apply list-disc list-inside space-y-2 pl-2;
