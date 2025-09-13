@@ -75,15 +75,18 @@
 
 @layer components {
   .markdown-content p {
-    @apply mb-4;
+    @apply mb-4 leading-relaxed;
   }
   .markdown-content strong {
-    @apply font-semibold;
+    @apply font-semibold text-primary;
   }
   .markdown-content code {
-    @apply bg-muted text-muted-foreground rounded-sm px-1 py-0.5 font-code text-sm;
+    @apply bg-muted text-accent-foreground rounded-sm px-1 py-0.5 font-code text-sm;
   }
   .markdown-content ul {
-    @apply list-disc list-inside space-y-2;
+    @apply list-disc list-inside space-y-2 pl-2;
+  }
+   .markdown-content li {
+    @apply pl-2;
   }
 }
