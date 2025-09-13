@@ -5,7 +5,6 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Wand2, ClipboardPaste, Loader2 } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
@@ -37,7 +36,6 @@ export default function AnalysisPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
   const { resolvedTheme } = useTheme();
-  const router = useRouter();
 
   const handleReview = async () => {
     setIsLoading(true);
@@ -109,8 +107,8 @@ export default function AnalysisPage() {
   };
 
   return (
-    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
+    <main className="h-[calc(100vh-3rem)] overflow-hidden">
+      <div className="grid h-full grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         <div className="flex flex-col h-full bg-card overflow-hidden">
           <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
