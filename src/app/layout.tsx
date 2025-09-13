@@ -76,7 +76,13 @@ export default function RootLayout({
           </Sidebar>
           <SidebarInset>
             <header className="flex h-12 items-center justify-between border-b px-4 md:px-6">
-              <SidebarTrigger />
+              <div className="flex items-center gap-4">
+                <SidebarTrigger />
+                <div className="flex items-center gap-2">
+                  <Logo />
+                  <span className="text-base font-semibold">CodeLens</span>
+                </div>
+              </div>
               <div></div>
             </header>
             {children}
