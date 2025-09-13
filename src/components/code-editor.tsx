@@ -62,7 +62,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
         fontFamily: "'Source Code Pro', monospace",
         scrollBeyondLastLine: false,
         automaticLayout: true,
-        wordWrap: 'on',
+        wordWrap: 'off',
       }}
       loading={<Skeleton className="h-full w-full" />}
     />
@@ -70,5 +70,3 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
 };
 
 export default CodeEditor;
-
-    
