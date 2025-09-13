@@ -20,6 +20,7 @@ const CodeEditor = dynamic(() => import('@/components/code-editor'), {
 });
 
 export default function HistoryDetailPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const [item, setItem] = useState<HistoryItem | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { resolvedTheme } = useTheme();
@@ -28,7 +29,7 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
   useEffect(() => {
     try {
       const storedHistory: HistoryItem[] = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
-      const foundItem = storedHistory.find(h => h.id === params.id);
+      const foundItem = storedHistory.find(h => h.id === id);
       if (foundItem) {
         setItem(foundItem);
       }
@@ -37,7 +38,7 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
     } finally {
       setIsLoading(false);
     }
-  }, [params.id]);
+  }, [id]);
 
   if (isLoading) {
     return (
