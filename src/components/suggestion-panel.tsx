@@ -99,7 +99,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 
     const { data, error } = await generateTestsAction(
       codeToTest,
-      result.language
+      result!.language
     );
 
     if (error) {
@@ -134,9 +134,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 
     if (!result) {
       return (
-        <div className="flex h-full min-h-[400px] items-center justify-center text-center">
-          <div>
-            <Wand2 className="mx-auto h-12 w-12 text-muted-foreground" />
+        <div className="flex h-full min-h-[400px] items-center justify-center text-center p-4">
+          <div className="flex flex-col items-center">
+            <Wand2 className="h-12 w-12 text-muted-foreground" />
             <h3 className="mt-4 text-lg font-medium">Ready for analysis</h3>
             <p className="mt-1 text-sm text-muted-foreground">
               Your AI-powered code analysis will appear here.
@@ -147,7 +147,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
     }
 
     return (
-      <ScrollArea className="h-full" style={{ height: 'calc(100vh - 150px)' }}>
+      <ScrollArea className="h-full">
         <div className="p-4 space-y-6">
           <div className="flex justify-between items-center">
             <h3 className="text-lg font-semibold">Language: {result.language}</h3>
@@ -158,12 +158,12 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 
           {result.improvedCode && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-primary" />
                   <h4 className="font-semibold text-lg">Improved Code</h4>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <Button variant="outline" size="sm" onClick={handleExplain}>
                     <HelpCircle className="mr-2" />
                     Explain
@@ -175,11 +175,11 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </div>
               </div>
               <div className="h-[300px] rounded-md border relative">
-                <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} />
+                <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="absolute top-2 right-2"
+                  className="absolute top-2 right-2 z-10"
                   onClick={() => handleCopy(result.improvedCode!)}
                 >
                   <Copy className="mr-2 h-4 w-4" />
@@ -191,12 +191,12 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
           
           { !result.improvedCode && (
               <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-primary" />
                   <h4 className="font-semibold text-lg">Well Done!</h4>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <Button variant="outline" size="sm" onClick={handleExplain}>
                     <HelpCircle className="mr-2" />
                     Why is it good?
@@ -229,7 +229,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.readability.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} />
+                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                     </div>
                   </div>
                 </AccordionContent>
@@ -249,7 +249,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.efficiency.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} />
+                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                     </div>
                   </div>
                 </AccordionContent>
@@ -269,7 +269,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                       {result.bugs.explanation}
                     </ReactMarkdown>
                     <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} />
+                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                     </div>
                   </div>
                 </AccordionContent>
@@ -283,11 +283,11 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 
   return (
     <>
-      <Card className="h-full flex flex-col">
+      <Card className="h-full flex flex-col bg-card">
         <CardHeader>
           <CardTitle>AI Analysis</CardTitle>
         </CardHeader>
-        <CardContent className="p-0 flex-grow">
+        <CardContent className="p-0 flex-1 min-h-0">
           {renderContent()}
         </CardContent>
       </Card>
@@ -323,11 +323,11 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
             </div>
           ) : (
             <div className="h-[60vh] rounded-md border relative">
-              <CodeEditor value={testCases} readOnly language={language} theme={resolvedTheme} />
+              <CodeEditor value={testCases} readOnly language={language} theme={resolvedTheme} formatOnLoad />
               <Button
                 variant="ghost"
                 size="sm"
-                className="absolute top-2 right-2"
+                className="absolute top-2 right-2 z-10"
                 onClick={() => handleCopy(testCases)}
               >
                 <Copy className="mr-2 h-4 w-4" />
@@ -342,3 +342,5 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 };
 
 export default SuggestionPanel;
+
+    

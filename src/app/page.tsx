@@ -79,7 +79,7 @@ export default function AnalysisPage() {
   return (
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full bg-card">
           <header className="h-12 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
             <div className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export default function AnalysisPage() {
               </Button>
             </div>
           </header>
-          <div className="flex-1">
+          <div className="flex-1 relative min-h-0">
             <CodeEditor
               value={code}
               onChange={(value) => setCode(value || '')}
@@ -106,10 +106,12 @@ export default function AnalysisPage() {
             />
           </div>
         </div>
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full min-h-0">
           <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
         </div>
       </div>
     </main>
   );
 }
+
+    

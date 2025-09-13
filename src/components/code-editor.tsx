@@ -10,6 +10,7 @@ interface CodeEditorProps {
   language?: string;
   readOnly?: boolean;
   theme?: string;
+  formatOnLoad?: boolean;
 }
 
 const CodeEditor: React.FC<CodeEditorProps> = ({
@@ -18,6 +19,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
   language = 'javascript',
   readOnly = false,
   theme,
+  formatOnLoad = false,
 }) => {
   const handleEditorDidMount: OnMount = (editor, monaco) => {
     monaco.editor.defineTheme('codelens-dark', {
@@ -37,6 +39,12 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
         'editor.background': '#FFFFFF',
       },
     });
+
+    if (formatOnLoad) {
+      setTimeout(() => {
+        editor.getAction('editor.action.formatDocument')?.run();
+      }, 100);
+    }
   };
 
   return (
@@ -49,7 +57,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
       theme={theme === 'dark' ? 'codelens-dark' : 'codelens-light'}
       options={{
         readOnly,
-        minimap: { enabled: false },
+        minimap: { enabled: true },
         fontSize: 14,
         fontFamily: "'Source Code Pro', monospace",
         scrollBeyondLastLine: false,
@@ -62,3 +70,5 @@ const CodeEditor: React.FC<CodeEditorProps> = ({
 };
 
 export default CodeEditor;
+
+    

@@ -61,7 +61,7 @@ export default function AnalysisPage() {
               {isLoading ? 'Analyzing...' : 'Analyze Code'}
             </Button>
           </header>
-          <div className="flex-1 relative">
+          <div className="flex-1 relative min-h-0">
             <CodeEditor
               value={code}
               onChange={(value) => setCode(value || '')}
@@ -69,10 +69,12 @@ export default function AnalysisPage() {
             />
           </div>
         </div>
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full min-h-0">
           <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
         </div>
       </div>
     </main>
   );
 }
+
+    
