@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import { Wand2, ClipboardPaste } from 'lucide-react';
+import { Wand2, ClipboardPaste, Loader2 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
@@ -28,6 +28,17 @@ const initialCode = `function factorial(n) {
   }
   return n * factorial(n - 1);
 }`;
+
+function LoadingOverlay() {
+    return (
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
+            <Loader2 className="h-16 w-16 animate-spin text-primary" />
+            <h2 className="mt-4 text-xl font-semibold text-white">AI is analyzing your code...</h2>
+            <p className="mt-2 text-sm text-white/70">This may take a moment.</p>
+        </div>
+    );
+}
+
 
 export default function AnalysisPage() {
   const [code, setCode] = useState(initialCode);
@@ -67,17 +78,6 @@ export default function AnalysisPage() {
       const existingHistory: HistoryItem[] = JSON.parse(localStorage.getItem('analysisHistory') || '[]');
       const newHistory = [historyItem, ...existingHistory];
       localStorage.setItem('analysisHistory', JSON.stringify(newHistory));
-      
-      toast({
-        title: 'Analysis Saved',
-        description: 'The result has been saved to your history.',
-        action: (
-          <Button variant="outline" size="sm" onClick={() => router.push('/history')}>
-            View History
-          </Button>
-        ),
-      });
-
     } catch (e) {
       console.error("Failed to save to history:", e);
       toast({
@@ -116,6 +116,8 @@ export default function AnalysisPage() {
   };
 
   return (
+    <>
+    {isLoading && <LoadingOverlay />}
     <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         <div className="flex flex-col h-full bg-card overflow-hidden">
@@ -147,10 +149,11 @@ export default function AnalysisPage() {
         </div>
         <div className="flex flex-col h-full min-h-0 bg-card overflow-hidden">
           <ScrollArea className="h-full">
-            <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+            <SuggestionPanel result={result} isLoading={false} originalCode={code} />
           </ScrollArea>
         </div>
       </div>
     </main>
+    </>
   );
 }
