@@ -14,7 +14,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
-import { Home, Code, Settings } from 'lucide-react';
+import { Code, Settings } from 'lucide-react';
 import Link from 'next/link';
 
 export default function RootLayout({
@@ -49,14 +49,6 @@ export default function RootLayout({
               <SidebarMenu>
                 <SidebarMenuItem>
                   <Link href="/" passHref>
-                    <SidebarMenuButton as="a">
-                      <Home />
-                      <span>Dashboard</span>
-                    </SidebarMenuButton>
-                  </Link>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <Link href="/analysis" passHref>
                     <SidebarMenuButton as="a">
                       <Code />
                       <span>Analysis</span>

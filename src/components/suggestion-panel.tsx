@@ -147,143 +147,141 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
     }
 
     return (
-      <ScrollArea className="h-full">
-        <div className="p-4 space-y-6">
-          <div className="flex justify-between items-center">
-            <h3 className="text-lg font-semibold">Language: {result.language}</h3>
-            <Badge className={`text-lg font-bold text-white ${getScoreColor(result.score)}`}>
-              Score: {result.score}/10
-            </Badge>
-          </div>
+      <div className="p-4 space-y-6">
+        <div className="flex justify-between items-center">
+          <h3 className="text-lg font-semibold">Language: {result.language}</h3>
+          <Badge className={`text-lg font-bold text-white ${getScoreColor(result.score)}`}>
+            Score: {result.score}/10
+          </Badge>
+        </div>
 
-          {result.improvedCode && (
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  <h4 className="font-semibold text-lg">Improved Code</h4>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Button variant="outline" size="sm" onClick={handleExplain}>
-                    <HelpCircle className="mr-2" />
-                    Explain
-                  </Button>
-                   <Button variant="outline" size="sm" onClick={handleGenerateTests}>
-                    <Beaker className="mr-2" />
-                    Test Cases
-                  </Button>
-                </div>
+        {result.improvedCode && (
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <h4 className="font-semibold text-lg">Improved Code</h4>
               </div>
-              <div className="h-[300px] rounded-md border relative">
-                <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} formatOnLoad />
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="absolute top-2 right-2 z-10"
-                  onClick={() => handleCopy(result.improvedCode!)}
-                >
-                  <Copy className="mr-2 h-4 w-4" />
-                  Copy
+              <div className="flex items-center gap-2 flex-wrap">
+                <Button variant="outline" size="sm" onClick={handleExplain}>
+                  <HelpCircle className="mr-2" />
+                  Explain
+                </Button>
+                 <Button variant="outline" size="sm" onClick={handleGenerateTests}>
+                  <Beaker className="mr-2" />
+                  Test Cases
                 </Button>
               </div>
             </div>
-          )}
-          
-          { !result.improvedCode && (
-              <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-primary" />
-                  <h4 className="font-semibold text-lg">Well Done!</h4>
-                </div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <Button variant="outline" size="sm" onClick={handleExplain}>
-                    <HelpCircle className="mr-2" />
-                    Why is it good?
-                  </Button>
-                  <Button variant="outline" size="sm" onClick={handleGenerateTests}>
-                    <Beaker className="mr-2" />
-                    Test Cases
-                  </Button>
-                </div>
-              </div>
-              <p className="text-sm text-muted-foreground">Your code is already well-optimized. See the detailed analysis below for why it's a great solution.</p>
+            <div className="h-[300px] rounded-md border relative">
+              <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} formatOnLoad />
+              <Button
+                variant="ghost"
+                size="sm"
+                className="absolute top-2 right-2 z-10"
+                onClick={() => handleCopy(result.improvedCode!)}
+              >
+                <Copy className="mr-2 h-4 w-4" />
+                Copy
+              </Button>
             </div>
-          )}
+          </div>
+        )}
+        
+        { !result.improvedCode && (
+            <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-primary" />
+                <h4 className="font-semibold text-lg">Well Done!</h4>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <Button variant="outline" size="sm" onClick={handleExplain}>
+                  <HelpCircle className="mr-2" />
+                  Why is it good?
+                </Button>
+                <Button variant="outline" size="sm" onClick={handleGenerateTests}>
+                  <Beaker className="mr-2" />
+                  Test Cases
+                </Button>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground">Your code is already well-optimized. See the detailed analysis below for why it's a great solution.</p>
+          </div>
+        )}
 
-          <Separator />
-          
-          <h4 className="font-semibold text-lg">Detailed Analysis</h4>
-          <Accordion type="multiple" defaultValue={['readability', 'efficiency', 'bugs']} className="w-full">
-            {result.readability && (
-              <AccordionItem value="readability">
-                <AccordionTrigger>
-                  <div className="flex items-center gap-2">
-                    <BookOpen className="h-5 w-5 text-blue-400" />
-                    <h4 className="font-semibold">Readability</h4>
+        <Separator />
+        
+        <h4 className="font-semibold text-lg">Detailed Analysis</h4>
+        <Accordion type="multiple" defaultValue={['readability', 'efficiency', 'bugs']} className="w-full">
+          {result.readability && (
+            <AccordionItem value="readability">
+              <AccordionTrigger>
+                <div className="flex items-center gap-2">
+                  <BookOpen className="h-5 w-5 text-blue-400" />
+                  <h4 className="font-semibold">Readability</h4>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4">
+                  <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                    {result.readability.explanation}
+                  </ReactMarkdown>
+                  <div className="h-[250px] rounded-md border relative">
+                    <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-4">
-                    <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
-                      {result.readability.explanation}
-                    </ReactMarkdown>
-                    <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
-                    </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          )}
+          {result.efficiency && (
+              <AccordionItem value="efficiency">
+              <AccordionTrigger>
+                <div className="flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-yellow-400" />
+                  <h4 className="font-semibold">Efficiency</h4>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4">
+                  <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                    {result.efficiency.explanation}
+                  </ReactMarkdown>
+                  <div className="h-[250px] rounded-md border relative">
+                    <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
-                </AccordionContent>
-              </AccordionItem>
-            )}
-            {result.efficiency && (
-                <AccordionItem value="efficiency">
-                <AccordionTrigger>
-                  <div className="flex items-center gap-2">
-                    <Zap className="h-5 w-5 text-yellow-400" />
-                    <h4 className="font-semibold">Efficiency</h4>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          )}
+          {result.bugs && (
+              <AccordionItem value="bugs">
+              <AccordionTrigger>
+                <div className="flex items-center gap-2">
+                  <Bug className="h-5 w-5 text-red-500" />
+                  <h4 className="font-semibold">Potential Bugs</h4>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="space-y-4">
+                   <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
+                    {result.bugs.explanation}
+                  </ReactMarkdown>
+                  <div className="h-[250px] rounded-md border relative">
+                    <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-4">
-                    <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
-                      {result.efficiency.explanation}
-                    </ReactMarkdown>
-                    <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            )}
-            {result.bugs && (
-                <AccordionItem value="bugs">
-                <AccordionTrigger>
-                  <div className="flex items-center gap-2">
-                    <Bug className="h-5 w-5 text-red-500" />
-                    <h4 className="font-semibold">Potential Bugs</h4>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent>
-                  <div className="space-y-4">
-                     <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
-                      {result.bugs.explanation}
-                    </ReactMarkdown>
-                    <div className="h-[250px] rounded-md border relative">
-                      <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
-                    </div>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            )}
-          </Accordion>
-        </div>
-      </ScrollArea>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          )}
+        </Accordion>
+      </div>
     );
   };
 
   return (
     <>
-      <Card className="h-full flex flex-col bg-card">
+      <Card className="h-full flex flex-col bg-card border-0 shadow-none rounded-none">
         <CardHeader>
           <CardTitle>AI Analysis</CardTitle>
         </CardHeader>
@@ -342,5 +340,3 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
 };
 
 export default SuggestionPanel;
-
-    

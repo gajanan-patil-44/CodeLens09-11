@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Wand2, ClipboardPaste } from 'lucide-react';
+import { useTheme } from 'next-themes';
 
 import type { SuggestCodeImprovementsOutput } from '@/ai/flows/ai-suggests-code-improvements';
 import { reviewCodeAction } from '@/app/actions';
@@ -11,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import SuggestionPanel from '@/components/suggestion-panel';
-import { useTheme } from 'next-themes';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const CodeEditor = dynamic(() => import('@/components/code-editor'), {
   ssr: false,
@@ -77,10 +78,10 @@ export default function AnalysisPage() {
   };
 
   return (
-    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-        <div className="flex flex-col h-full bg-card">
-          <header className="h-12 flex items-center justify-between px-4 border-b">
+    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
+        <div className="flex flex-col h-full bg-card overflow-hidden">
+          <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
             <h2 className="text-lg font-semibold">Your Code</h2>
             <div className="flex items-center gap-2">
               <Button
@@ -106,12 +107,12 @@ export default function AnalysisPage() {
             />
           </div>
         </div>
-        <div className="flex flex-col h-full min-h-0">
-          <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+        <div className="flex flex-col h-full min-h-0 bg-card overflow-hidden">
+          <ScrollArea className="h-full">
+            <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
+          </ScrollArea>
         </div>
       </div>
     </main>
   );
 }
-
-    
