@@ -288,7 +288,9 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
           <CardTitle>AI Analysis</CardTitle>
         </CardHeader>
         <CardContent className="p-0 flex-1 min-h-0">
-          {renderContent()}
+          <ScrollArea className="h-full">
+            {renderContent()}
+          </ScrollArea>
         </CardContent>
       </Card>
       <Dialog open={isExplainDialogOpen} onOpenChange={setIsExplainDialogOpen}>
