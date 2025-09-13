@@ -77,10 +77,6 @@ export default function AnalysisPage() {
       const text = await navigator.clipboard.readText();
       if (text) {
         setCode(text);
-        toast({
-          title: 'Success',
-          description: 'Code pasted from clipboard.',
-        });
       } else {
         toast({
           variant: 'destructive',
