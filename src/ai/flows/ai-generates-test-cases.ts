@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Generates test cases for a given code snippet.
@@ -40,7 +41,7 @@ Your response must include tests that cover:
 2.  **Edge Cases:** Boundary values, zero, null, empty inputs, etc.
 3.  **Error Handling:** How the code behaves with invalid or unexpected inputs.
 
-Provide only the code for the test cases. Do not include any explanations or conversational text.
+**Important:** Provide only the code for the test cases. The code must be properly formatted with newlines and indentation to be readable. Do not include any explanations or conversational text.
 
 Code to test:
 \`\`\`
