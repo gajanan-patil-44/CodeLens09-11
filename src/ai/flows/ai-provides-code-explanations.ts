@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Explains code improvements suggested by the AI or confirms that the current code is already well-optimized.
@@ -37,7 +38,7 @@ const prompt = ai.definePrompt({
   {{{code}}}
   \`\`\`
 
-  You suggested this improved version:
+  You suggested this improved version, which must be properly formatted:
   \`\`\`
   {{{suggestions}}}
   \`\`\`

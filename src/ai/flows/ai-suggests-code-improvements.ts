@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview AI-powered code improvement suggestions.
@@ -23,7 +24,7 @@ const SuggestionSchema = z.object({
     .describe(
       'A detailed explanation of the issue in the original code and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets. If the code is already good, explain why it adheres to best practices.'
     ),
-  codeSnippet: z.string().describe('The relevant code snippet from the original code for this category. If no issues are found, this will be the original snippet.'),
+  codeSnippet: z.string().describe('The relevant code snippet from the original code for this category, which must be properly formatted. If no issues are found, this will be the original snippet.'),
 });
 
 const SuggestCodeImprovementsOutputSchema = z.object({
@@ -32,7 +33,7 @@ const SuggestCodeImprovementsOutputSchema = z.object({
     .string()
     .optional()
     .describe(
-      'The complete, improved version of the code. This should only be provided if meaningful improvements were made.'
+      'The complete, improved version of the code. This should only be provided if meaningful improvements were made. The code must be properly formatted with newlines and indentation.'
     ),
   readability: SuggestionSchema.describe(
     'Suggestions for improving the readability of the original code.'
@@ -73,11 +74,11 @@ const prompt = ai.definePrompt({
 If the original code is already well-written, production-ready, and has a high score (9 or 10), do NOT suggest an \`improvedCode\`. Instead, your explanations for each category should confirm that the code adheres to best practices and explain why.
 
 Your review must include:
-1.  **An optional \`improvedCode\` snippet**: This should only be a complete, optimized version of the code if there are significant improvements to be made. If the original code is already excellent, do not provide this field.
+1.  **An optional \`improvedCode\` snippet**: This must be a complete, optimized version of the code, properly formatted with newlines and indentation, only if there are significant improvements to be made. If the original code is already excellent, do not provide this field.
 2.  **Detailed Analysis of the Original Code**: A breakdown for three categories: Readability, Efficiency, and Potential Bugs.
     For each category, provide:
     a.  **Explanation:** A detailed, point-wise list in Markdown explaining issues found in the **original code**. If no issues are found, explain why the original code is good in that regard. Use simple English suitable for a beginner, with bolding and backticks for emphasis.
-    b.  **Code Snippet:** The specific, isolated code snippet **from the original code** that demonstrates the point. If no issues are found, provide the relevant snippet from the original code and explain why it is a good example.
+    b.  **Code Snippet:** The specific, isolated code snippet **from the original code** that demonstrates the point. This snippet must be properly formatted with correct newlines and indentation. If no issues are found, provide the relevant snippet from the original code and explain why it is a good example.
 3.  **An overall quality score for the original code** on a scale of 1 to 10.
 
 Code to analyze:
