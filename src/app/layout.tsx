@@ -45,7 +45,7 @@ function AppLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider defaultOpen={true}>
+        <SidebarProvider defaultOpen={false}>
           <Sidebar>
             <SidebarHeader>
               <div className={cn("flex items-center gap-2", isLoading && "animate-pulse")}>
@@ -59,7 +59,7 @@ function AppLayout({
               <SidebarMenu>
                 <SidebarMenuItem>
                   <Link href="/" passHref>
-                    <SidebarMenuButton as="a" isActive={pathname === '/'}>
+                    <SidebarMenuButton as="a" isActive={pathname === '/'} tooltip="Analysis">
                       <Code />
                       <span>Analysis</span>
                     </SidebarMenuButton>
@@ -67,7 +67,7 @@ function AppLayout({
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <Link href="/history" passHref>
-                    <SidebarMenuButton as="a" isActive={pathname.startsWith('/history')}>
+                    <SidebarMenuButton as="a" isActive={pathname.startsWith('/history')} tooltip="History">
                       <History />
                       <span>History</span>
                     </SidebarMenuButton>
