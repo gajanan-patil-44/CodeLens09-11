@@ -71,24 +71,22 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
             </Button>
         </div>
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
-        <div className="bg-card overflow-hidden">
-          <ScrollArea className="h-full">
-            <div className="flex flex-col h-full">
-              <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b sticky top-0 bg-card z-10">
-                <h2 className="text-lg font-semibold">Original Code</h2>
-              </header>
-              <div className="flex-1 relative min-h-[calc(100vh-10rem)]">
+        <div className="bg-card flex flex-col overflow-hidden">
+            <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b sticky top-0 bg-card z-10">
+              <h2 className="text-lg font-semibold">Original Code</h2>
+            </header>
+            <div className="flex-1 relative min-h-0">
+              <ScrollArea className="absolute inset-0">
                 <CodeEditor
                   value={item.code}
                   readOnly
                   theme={resolvedTheme}
                   language={item.result.language}
                 />
-              </div>
+              </ScrollArea>
             </div>
-          </ScrollArea>
         </div>
-        <div className="bg-card overflow-hidden">
+        <div className="bg-card flex flex-col overflow-hidden">
           <ScrollArea className="h-full">
             <SuggestionPanel result={item.result} isLoading={false} originalCode={item.code} />
           </ScrollArea>
