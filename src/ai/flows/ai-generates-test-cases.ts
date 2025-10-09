@@ -41,7 +41,7 @@ Your response must include tests that cover:
 2.  **Edge Cases:** Boundary values, zero, null, empty inputs, etc.
 3.  **Error Handling:** How the code behaves with invalid or unexpected inputs.
 
-**Important:** Provide only the code for the test cases. The code must be properly formatted with newlines and indentation to be readable. Do not include any explanations or conversational text.
+**Important:** Provide only the code for the test cases. Do not include any explanations or conversational text. The code must be properly formatted with correct newlines and indentation to be readable. Your final output must be only the formatted code and nothing else.
 
 Code to test:
 \`\`\`
