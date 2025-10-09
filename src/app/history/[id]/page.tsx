@@ -42,7 +42,7 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
 
   if (isLoading) {
     return (
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
         <Skeleton className="h-full w-full" />
         <Skeleton className="h-full w-full" />
       </div>
@@ -63,30 +63,28 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
   }
 
   return (
-    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
+    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)]">
         <div className="p-4 border-b">
             <Button onClick={() => router.push('/history')} variant="outline" size="sm">
             <ArrowLeft className="mr-2" />
             Back to History
             </Button>
         </div>
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
-        <div className="bg-card flex flex-col overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
+        <div className="bg-card flex flex-col">
             <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b sticky top-0 bg-card z-10">
               <h2 className="text-lg font-semibold">Original Code</h2>
             </header>
-            <div className="flex-1 relative min-h-0">
-              <ScrollArea className="absolute inset-0">
+            <div className="flex-1 min-h-0">
                 <CodeEditor
                   value={item.code}
                   readOnly
                   theme={resolvedTheme}
                   language={item.result.language}
                 />
-              </ScrollArea>
             </div>
         </div>
-        <div className="bg-card flex flex-col overflow-hidden">
+        <div className="bg-card flex flex-col">
           <ScrollArea className="h-full">
             <SuggestionPanel result={item.result} isLoading={false} originalCode={item.code} />
           </ScrollArea>
