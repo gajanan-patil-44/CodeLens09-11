@@ -157,8 +157,8 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
     }
 
     return (
-      <div className="p-4 space-y-6">
-        <div className="flex justify-between items-center">
+      <div className="p-4 md:p-6 space-y-6">
+        <div className="flex justify-between items-center gap-4">
           <h3 className="text-lg font-semibold">Language: {result.language}</h3>
           <Badge className={`text-lg font-bold text-white ${getScoreColor(result.score)}`}>
             Score: {result.score}/10
@@ -183,7 +183,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                 </Button>
               </div>
             </div>
-            <div className="h-[250px] rounded-md border relative">
+            <div className="h-[250px] md:h-[300px] rounded-md border relative">
               <CodeEditor value={result.improvedCode} readOnly language={language} theme={resolvedTheme} formatOnLoad />
               <Button
                 variant="ghost"
@@ -237,7 +237,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                   <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
                     {result.readability.explanation}
                   </ReactMarkdown>
-                  <div className="h-[250px] rounded-md border relative">
+                  <div className="h-[250px] md:h-[300px] rounded-md border relative">
                     <CodeEditor value={result.readability.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                   <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
                     {result.efficiency.explanation}
                   </ReactMarkdown>
-                  <div className="h-[250px] rounded-md border relative">
+                  <div className="h-[250px] md:h-[300px] rounded-md border relative">
                     <CodeEditor value={result.efficiency.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
                 </div>
@@ -277,7 +277,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
                    <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
                     {result.bugs.explanation}
                   </ReactMarkdown>
-                  <div className="h-[250px] rounded-md border relative">
+                  <div className="h-[250px] md:h-[300px] rounded-md border relative">
                     <CodeEditor value={result.bugs.codeSnippet} readOnly language={language} theme={resolvedTheme} formatOnLoad />
                   </div>
                 </div>
@@ -302,7 +302,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
         </CardContent>
       </Card>
       <Dialog open={isExplainDialogOpen} onOpenChange={setIsExplainDialogOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl w-[90vw] rounded-lg">
           <DialogHeader>
             <DialogTitle>Why these improvements?</DialogTitle>
           </DialogHeader>
@@ -313,7 +313,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
               </div>
             </div>
           ) : (
-            <ScrollArea className="max-h-[60vh] pr-4">
+            <ScrollArea className="max-h-[70vh] pr-4">
               <ReactMarkdown className="markdown-content text-sm text-muted-foreground">
                 {explanation}
               </ReactMarkdown>
@@ -322,7 +322,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
         </DialogContent>
       </Dialog>
       <Dialog open={isTestCasesDialogOpen} onOpenChange={setIsTestCasesDialogOpen}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-3xl w-[90vw] rounded-lg">
           <DialogHeader>
             <DialogTitle>Generated Test Cases</DialogTitle>
           </DialogHeader>
@@ -333,7 +333,7 @@ const SuggestionPanel: React.FC<SuggestionPanelProps> = ({
               </div>
             </div>
           ) : (
-            <div className="h-[60vh] rounded-md border relative">
+            <div className="h-[70vh] rounded-md border relative">
               <CodeEditor value={testCases} readOnly language={language} theme={resolvedTheme} formatOnLoad />
               <Button
                 variant="ghost"

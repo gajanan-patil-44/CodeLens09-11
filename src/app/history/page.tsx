@@ -69,7 +69,20 @@ export default function HistoryPage() {
 
 
   if (!isClient) {
-    return null; // Render nothing on the server
+    return (
+      <div className="container mx-auto p-4 md:p-6">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <History className="h-8 w-8" />
+            <h1 className="text-3xl font-bold">Analysis History</h1>
+          </div>
+        </div>
+        <div className="space-y-4">
+          <Card><CardHeader><CardTitle><div className="h-6 w-3/4 bg-muted rounded-md animate-pulse" /></CardTitle><CardDescription><div className="h-4 w-1/2 bg-muted rounded-md animate-pulse mt-2" /></CardDescription></CardHeader></Card>
+          <Card><CardHeader><CardTitle><div className="h-6 w-2/3 bg-muted rounded-md animate-pulse" /></CardTitle><CardDescription><div className="h-4 w-1/2 bg-muted rounded-md animate-pulse mt-2" /></CardDescription></CardHeader></Card>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -123,9 +136,9 @@ export default function HistoryPage() {
             <Link href={`/history/${item.id}`} key={item.id} className="block group relative">
               <Card className="hover:border-primary/50 transition-colors">
                 <CardHeader>
-                  <CardTitle className="flex justify-between items-start">
-                    <span className="truncate pr-12 font-mono text-lg">{item.code.split('\\n')[0]}</span>
-                    <div className="flex items-center gap-2 text-lg flex-shrink-0">
+                  <CardTitle className="flex flex-col sm:flex-row justify-between sm:items-start gap-2">
+                    <span className="truncate pr-12 font-mono text-lg order-2 sm:order-1">{item.code.split('\\n')[0]}</span>
+                    <div className="flex items-center gap-2 text-lg flex-shrink-0 order-1 sm:order-2 self-end sm:self-start">
                       <Star className={`h-5 w-5 ${getScoreColor(item.result.score)}`} />
                       <span className={`font-bold ${getScoreColor(item.result.score)}`}>{item.result.score}/10</span>
                     </div>

@@ -81,12 +81,12 @@
     @apply font-semibold text-primary;
   }
   .markdown-content code {
-    @apply bg-accent text-accent-foreground rounded-sm px-1 py-0.5 font-code text-sm;
+    @apply bg-accent text-accent-foreground rounded-sm px-1 py-0.5 font-code text-sm break-words;
   }
   .markdown-content ul {
     @apply list-disc list-inside space-y-2 pl-2;
   }
    .markdown-content li {
-    @apply pl-2;
+    @apply pl-2 break-words;
   }
 }
