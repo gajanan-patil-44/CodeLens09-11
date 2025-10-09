@@ -63,7 +63,7 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
   }
 
   return (
-    <main className="flex-1 flex flex-col h-screen md:h-[calc(100vh-3rem)] overflow-hidden">
+    <main className="flex-1 flex flex-col h-[calc(100vh-3rem)] overflow-hidden">
         <div className="p-4 border-b">
             <Button onClick={() => router.push('/history')} variant="outline" size="sm">
             <ArrowLeft className="mr-2" />
@@ -71,20 +71,24 @@ export default function HistoryDetailPage({ params }: { params: { id: string } }
             </Button>
         </div>
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
-        <div className="flex flex-col h-[50vh] md:h-full bg-card overflow-hidden">
-          <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
-            <h2 className="text-lg font-semibold">Original Code</h2>
-          </header>
-          <div className="flex-1 relative min-h-0">
-            <CodeEditor
-              value={item.code}
-              readOnly
-              theme={resolvedTheme}
-              language={item.result.language}
-            />
-          </div>
+        <div className="bg-card overflow-hidden">
+          <ScrollArea className="h-full">
+            <div className="flex flex-col h-full">
+              <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b sticky top-0 bg-card z-10">
+                <h2 className="text-lg font-semibold">Original Code</h2>
+              </header>
+              <div className="flex-1 relative min-h-[calc(100vh-10rem)]">
+                <CodeEditor
+                  value={item.code}
+                  readOnly
+                  theme={resolvedTheme}
+                  language={item.result.language}
+                />
+              </div>
+            </div>
+          </ScrollArea>
         </div>
-        <div className="flex flex-col h-[50vh] md:h-full min-h-0 bg-card overflow-hidden">
+        <div className="bg-card overflow-hidden">
           <ScrollArea className="h-full">
             <SuggestionPanel result={item.result} isLoading={false} originalCode={item.code} />
           </ScrollArea>

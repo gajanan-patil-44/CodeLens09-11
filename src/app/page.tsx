@@ -95,43 +95,47 @@ export default function AnalysisPage() {
   };
 
   return (
-    <main className="flex-1 flex flex-col overflow-hidden">
-      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
+    <main className="flex-1 flex flex-col overflow-hidden h-[calc(100vh-3rem)]">
+      <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-px bg-border overflow-hidden">
         {/* Left Panel: Code Editor */}
-        <div className="flex flex-col h-[calc(50vh-24px)] md:h-full bg-card overflow-hidden">
-          <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b">
-            <h2 className="text-lg font-semibold">Your Code</h2>
-            <div className="flex items-center gap-2">
-              <Button
-                onClick={handlePaste}
-                disabled={isLoading}
-                size="sm"
-                variant="outline"
-              >
-                <ClipboardPaste className="mr-2" />
-                Paste
-              </Button>
-              <Button onClick={handleReview} disabled={isLoading} size="sm">
-                {isLoading ? (
-                  <Loader2 className="mr-2 animate-spin" />
-                ) : (
-                  <Wand2 className="mr-2" />
-                )}
-                {isLoading ? 'Analyzing...' : 'Analyze Code'}
-              </Button>
+        <div className="bg-card overflow-hidden">
+          <ScrollArea className="h-full">
+            <div className="flex flex-col h-full">
+              <header className="h-12 flex-shrink-0 flex items-center justify-between px-4 border-b sticky top-0 bg-card z-10">
+                <h2 className="text-lg font-semibold">Your Code</h2>
+                <div className="flex items-center gap-2">
+                  <Button
+                    onClick={handlePaste}
+                    disabled={isLoading}
+                    size="sm"
+                    variant="outline"
+                  >
+                    <ClipboardPaste className="mr-2" />
+                    Paste
+                  </Button>
+                  <Button onClick={handleReview} disabled={isLoading} size="sm">
+                    {isLoading ? (
+                      <Loader2 className="mr-2 animate-spin" />
+                    ) : (
+                      <Wand2 className="mr-2" />
+                    )}
+                    {isLoading ? 'Analyzing...' : 'Analyze Code'}
+                  </Button>
+                </div>
+              </header>
+              <div className="flex-1 relative min-h-[calc(100vh-8rem)]">
+                <CodeEditor
+                  value={code}
+                  onChange={(value) => setCode(value || '')}
+                  theme={resolvedTheme}
+                />
+              </div>
             </div>
-          </header>
-          <div className="flex-1 relative min-h-0">
-            <CodeEditor
-              value={code}
-              onChange={(value) => setCode(value || '')}
-              theme={resolvedTheme}
-            />
-          </div>
+          </ScrollArea>
         </div>
 
         {/* Right Panel: AI Analysis */}
-        <div className="flex flex-col h-[calc(50vh-24px)] md:h-full bg-card overflow-hidden">
+        <div className="bg-card overflow-hidden">
           <ScrollArea className="h-full">
             <SuggestionPanel result={result} isLoading={isLoading} originalCode={code} />
           </ScrollArea>
