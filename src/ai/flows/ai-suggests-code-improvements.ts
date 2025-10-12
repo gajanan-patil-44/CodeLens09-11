@@ -24,7 +24,7 @@ const SuggestionSchema = z.object({
     .describe(
       'A detailed explanation of the issue in the original code and the suggested fix, formatted as Markdown. Use bolding for emphasis and code fences for inline snippets. If the code is already good, explain why it adheres to best practices.'
     ),
-  codeSnippet: z.string().describe('The relevant code snippet from the original code for this category, which must be properly formatted. If no issues are found, this will be the original snippet.'),
+  codeSnippet: z.string().describe('The relevant code snippet from the original code for this category, which must be properly formatted with correct newlines and indentation. If no issues are found, this will be the original snippet.'),
 });
 
 const SuggestCodeImprovementsOutputSchema = z.object({
@@ -80,6 +80,8 @@ Your review must include:
     a.  **Explanation:** A detailed, point-wise list in Markdown explaining issues found in the **original code**. If no issues are found, explain why the original code is good in that regard. Use simple English suitable for a beginner, with bolding and backticks for emphasis.
     b.  **Code Snippet:** The specific, isolated code snippet **from the original code** that demonstrates the point. This snippet must be properly formatted with correct newlines and indentation. If no issues are found, provide the relevant snippet from the original code and explain why it is a good example.
 3.  **An overall quality score for the original code** on a scale of 1 to 10.
+
+**Important:** Every code snippet you return, including the \`improvedCode\` and all \`codeSnippet\` fields, must be properly formatted with correct newlines and indentation to be readable. Your final output must be only the formatted JSON and nothing else.
 
 Code to analyze:
 \`\`\`
